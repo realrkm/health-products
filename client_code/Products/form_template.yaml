@@ -31,7 +31,7 @@ components:
     properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
       placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
       font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
-      min_date: '', background: '', bold: false, underline: false, format: dd-mm-yyyy}
+      min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
     name: date_picker_purchase
     layout_properties: {grid_position: 'FCDIWY,YYJALD'}
   - type: ColumnPanel
@@ -103,7 +103,7 @@ components:
     properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
       placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
       font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
-      min_date: '', background: '', bold: false, underline: false, format: ''}
+      min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
     name: date_picker_expiry
     layout_properties:
       col_widths: {}
@@ -138,6 +138,7 @@ components:
         underline: false, icon: ''}
       name: button_close
       layout_properties: {grid_position: 'HMPEIQ,LEOMCE'}
+      event_bindings: {click: button_close_click}
   - type: Spacer
     properties: {height: 32}
     name: spacer_3

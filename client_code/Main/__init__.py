@@ -11,12 +11,9 @@ class Main(MainTemplate):
 
     # Any code you write here will run when the form opens.
 
-  def button_1_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass
 
   def button_products_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass
+    open_form('Products')
+    
 
 
