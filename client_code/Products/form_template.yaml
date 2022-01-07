@@ -92,22 +92,22 @@ components:
     event_bindings: {pressed_enter: text_box_distributor_price_copy_pressed_enter}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: solid, foreground: 'theme:White',
-      visible: true, text: Expiry Date, font_size: 16, font: '', spacing_above: small,
+      visible: true, text: Quantity Bought *, font_size: 16, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
       bold: false, underline: false, icon: ''}
-    name: label_expiry_date
+    name: label_quantity_bought
     layout_properties:
       col_widths: {}
       grid_position: IXJZXV,BLLOKT
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
-      min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
-    name: date_picker_expiry
+  - type: TextBox
+    properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: '',
+      border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
+      font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false}
+    name: text_box_quantity_bought
     layout_properties:
       col_widths: {}
-      grid_position: IXJZXV,LDFOBE
+      grid_position: IXJZXV,KAJHZZ
   - type: Spacer
     properties: {height: 32}
     name: spacer_2
