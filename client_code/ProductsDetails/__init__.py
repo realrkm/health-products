@@ -1,10 +1,10 @@
-from ._anvil_designer import ProductsTemplate
+from ._anvil_designer import ProductsDetailsTemplate
 from anvil import *
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
-class Products(ProductsTemplate):
+class ProductsDetails(ProductsDetailsTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -13,4 +13,7 @@ class Products(ProductsTemplate):
 
   def button_close_click(self, **event_args):
     open_form('Main')
+
+  def button_new_product_click(self, **event_args):
+    open_form('NewProductName')
 

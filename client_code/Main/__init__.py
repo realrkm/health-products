@@ -13,7 +13,7 @@ class Main(MainTemplate):
 
 
   def button_products_click(self, **event_args):
-    open_form('Products')
+    open_form('ProductsDetails')
     
 
 
