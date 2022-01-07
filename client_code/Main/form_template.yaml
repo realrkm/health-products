@@ -1,11 +1,13 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: large, spacing_above: small, col_widths: '{}', spacing_below: small,
+    background: ''}
 components:
 - type: ColumnPanel
-  properties: {col_widths: '{}'}
-  name: column_panel_1
-  layout_properties: {grid_position: 'RTTLCK,LKIWSL'}
+  properties: {role: card, col_widths: '{}'}
+  name: card_1
+  layout_properties: {grid_position: 'JUQZNI,DWMCAN'}
   components:
   - type: Label
     properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
@@ -13,5 +15,55 @@ components:
       icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
       bold: false, underline: false, icon: ''}
     name: label_1
-    layout_properties: {grid_position: 'QCHUXZ,XLVXOE'}
+    layout_properties: {grid_position: 'AANNTF,FJDLNU'}
+  - type: Spacer
+    properties: {height: 58}
+    name: spacer_1
+    layout_properties: {grid_position: 'NLNUQU,EQHEXD'}
+  - type: ColumnPanel
+    properties: {col_widths: '{}'}
+    name: column_panel_1
+    layout_properties: {grid_position: 'MYSCFG,NUWIPB'}
+    components:
+    - type: Button
+      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Products, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: button_1
+      layout_properties: {grid_position: 'JVUMQO,VEZUNT'}
+    - type: Spacer
+      properties: {height: 32}
+      name: spacer_1_copy_2
+      layout_properties:
+        col_widths: {}
+        grid_position: JVUMQO,GNSMIP
+    - type: Button
+      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Sales, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: button_2
+      layout_properties: {grid_position: 'JVUMQO,YBWLHZ'}
+    - type: Spacer
+      properties: {height: 32}
+      name: spacer_1_copy_3
+      layout_properties:
+        col_widths: {}
+        grid_position: JVUMQO,MNWYZZ
+    - type: Button
+      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: 'Reports
+
+          ', font_size: 16, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+        italic: false, background: '', bold: false, underline: false, icon: ''}
+      name: button_3
+      layout_properties: {grid_position: 'JVUMQO,BREXPY'}
+  - type: Spacer
+    properties: {visible: true, spacing_above: small, spacing_below: small, height: '58',
+      tooltip: ''}
+    name: spacer_1_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: BRTMFX,OBZDXE
 is_package: true

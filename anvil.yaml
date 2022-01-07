@@ -1,7 +1,7 @@
 allow_embedding: false
-package_name: Material_Design_1
+package_name: My_Suma_Products
 startup: {type: form, module: Main}
-name: Material Design 1
+name: My Suma Products
 startup_form: null
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
 services:
