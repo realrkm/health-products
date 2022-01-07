@@ -29,9 +29,9 @@ components:
       grid_position: FCDIWY,IKSNLZ
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-      placeholder: '', border: solid, enabled: true, foreground: '', visible: true,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      date: '', min_date: '', background: '', bold: false, underline: false, format: dd-mm-yyyy}
+      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
+      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
+      min_date: '', background: '', bold: false, underline: false, format: dd-mm-yyyy}
     name: date_picker_purchase
     layout_properties: {grid_position: 'FCDIWY,YYJALD'}
   - type: ColumnPanel
@@ -101,9 +101,9 @@ components:
       grid_position: IXJZXV,BLLOKT
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-      placeholder: '', border: solid, enabled: true, foreground: '', visible: true,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
+      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
+      min_date: '', background: '', bold: false, underline: false, format: ''}
     name: date_picker_expiry
     layout_properties:
       col_widths: {}
