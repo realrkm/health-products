@@ -26,10 +26,10 @@ components:
     layout_properties: {grid_position: 'MYSCFG,NUWIPB'}
     components:
     - type: Button
-      properties: {role: raised, align: full, tooltip: '', border: '', enabled: true,
-        foreground: 'theme:White', visible: true, text: Products, font_size: 16, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Products, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
       name: button_products
       layout_properties: {grid_position: 'JVUMQO,VEZUNT'}
       event_bindings: {click: button_products_click}
