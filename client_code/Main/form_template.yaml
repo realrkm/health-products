@@ -17,7 +17,8 @@ components:
     name: label_1
     layout_properties: {grid_position: 'AANNTF,FJDLNU'}
   - type: Spacer
-    properties: {height: 22}
+    properties: {visible: true, spacing_above: small, spacing_below: small, height: '52',
+      tooltip: ''}
     name: spacer_1
     layout_properties: {grid_position: 'NLNUQU,EQHEXD'}
   - type: Image
@@ -28,7 +29,7 @@ components:
     name: image_1
     layout_properties: {grid_position: 'CTVVMT,PQBUBY'}
   - type: Spacer
-    properties: {height: 22}
+    properties: {height: 52}
     name: spacer_1_copy_4
     layout_properties:
       col_widths: {}
@@ -46,12 +47,6 @@ components:
       name: button_products
       layout_properties: {grid_position: 'JVUMQO,VEZUNT'}
       event_bindings: {click: button_products_click}
-    - type: Spacer
-      properties: {height: 32}
-      name: spacer_1_copy_2
-      layout_properties:
-        col_widths: {}
-        grid_position: JVUMQO,GNSMIP
     - type: Button
       properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: Sales, font_size: 16, font: '', spacing_above: small,
@@ -60,12 +55,6 @@ components:
       name: button_sales
       layout_properties: {grid_position: 'JVUMQO,YBWLHZ'}
       event_bindings: {click: button_sales_click}
-    - type: Spacer
-      properties: {height: 32}
-      name: spacer_1_copy_3
-      layout_properties:
-        col_widths: {}
-        grid_position: JVUMQO,MNWYZZ
     - type: Button
       properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: 'Reports
@@ -75,7 +64,7 @@ components:
       name: button_reports
       layout_properties: {grid_position: 'JVUMQO,BREXPY'}
   - type: Spacer
-    properties: {visible: true, spacing_above: small, spacing_below: small, height: '58',
+    properties: {visible: true, spacing_above: small, spacing_below: small, height: '52',
       tooltip: ''}
     name: spacer_1_copy
     layout_properties:
