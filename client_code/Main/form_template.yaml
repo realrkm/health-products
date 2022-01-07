@@ -30,8 +30,9 @@ components:
         foreground: '', visible: true, text: Products, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: button_1
+      name: button_products
       layout_properties: {grid_position: 'JVUMQO,VEZUNT'}
+      event_bindings: {click: button_products_click}
     - type: Spacer
       properties: {height: 32}
       name: spacer_1_copy_2
@@ -43,7 +44,7 @@ components:
         foreground: '', visible: true, text: Sales, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: button_2
+      name: button_sales
       layout_properties: {grid_position: 'JVUMQO,YBWLHZ'}
     - type: Spacer
       properties: {height: 32}
@@ -57,7 +58,7 @@ components:
 
           ', font_size: 16, font: '', spacing_above: small, icon_align: left, spacing_below: small,
         italic: false, background: '', bold: false, underline: false, icon: ''}
-      name: button_3
+      name: button_reports
       layout_properties: {grid_position: 'JVUMQO,BREXPY'}
   - type: Spacer
     properties: {visible: true, spacing_above: small, spacing_below: small, height: '58',
