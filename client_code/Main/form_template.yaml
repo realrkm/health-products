@@ -46,6 +46,7 @@ components:
         underline: false, icon: ''}
       name: button_sales
       layout_properties: {grid_position: 'JVUMQO,YBWLHZ'}
+      event_bindings: {click: button_sales_click}
     - type: Spacer
       properties: {height: 32}
       name: spacer_1_copy_3
