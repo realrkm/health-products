@@ -1,0 +1,47 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: ColumnPanel
+  properties: {role: card, col_widths: '{}'}
+  name: card_1
+  layout_properties: {grid_position: 'CEUDOI,YWTRVU'}
+  components:
+  - type: DataGrid
+    properties:
+      role: null
+      columns:
+      - {id: YHSTRE, title: Date, data_key: date, $$hashKey: 'object:33069', expand: true}
+      - {id: OLJQBC, title: Product, data_key: product, $$hashKey: 'object:33070',
+        expand: true}
+      - {id: TJPLJM, title: Quantity, data_key: quantity, $$hashKey: 'object:33071',
+        expand: true}
+      - {id: OUTHIZ, title: Selling Price(SP), data_key: sellingPrice, $$hashKey: 'object:33075',
+        expand: true}
+      - {id: KCWKHZ, title: Retail Price(RP), data_key: retailPrice, $$hashKey: 'object:33077',
+        expand: true}
+      - {id: WBRBEI, title: Sale Variance(Sp - RP), data_key: saleVariance, $$hashKey: 'object:33079',
+        expand: true}
+      - {id: KYTRDK, title: Distributor Price(DP), data_key: distributorPrice, $$hashKey: 'object:33210',
+        expand: true}
+      - {id: VVAQCI, title: Margin(SP - DP), data_key: margin, $$hashKey: 'object:33212',
+        expand: true}
+      auto_header: true
+      tooltip: ''
+      border: solid
+      foreground: theme:White
+      rows_per_page: 100
+      visible: true
+      wrap_on: never
+      show_page_controls: true
+      spacing_above: small
+      spacing_below: small
+      background: theme:Black
+    name: data_grid_1
+    layout_properties: {grid_position: 'TFDCJY,RZCBBF'}
+    components:
+    - type: RepeatingPanel
+      properties: {spacing_above: none, spacing_below: none, item_template: SalesReport.RowTemplate4}
+      name: repeating_panel_1
+      layout_properties: {}
+is_package: true

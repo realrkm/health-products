@@ -31,7 +31,7 @@ components:
         grid_position: YPBRVQ,KARXTR
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Product Name, font_size: 16, font: '', spacing_above: small,
+        visible: true, text: Product Name *, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
         bold: false, underline: false, icon: ''}
       name: label_product
@@ -47,7 +47,7 @@ components:
       layout_properties: {column: SHCSOI, grid_position: 'NUGBEY,CEOIIN'}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: 'Distributor Price ', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'Distributor Price * ', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
         bold: false, underline: false, icon: ''}
       name: label_distributor_price
@@ -63,7 +63,7 @@ components:
       layout_properties: {column: EKNJTS, grid_position: 'NXBHHI,PFYMUB'}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Retail Price, font_size: 16, font: '', spacing_above: small,
+        visible: true, text: Retail Price *, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
         bold: false, underline: false, icon: ''}
       name: label_retail_price

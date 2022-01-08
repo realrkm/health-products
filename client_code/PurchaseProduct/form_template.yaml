@@ -9,7 +9,7 @@ components:
   components:
   - type: Label
     properties: {role: subheading, align: center, tooltip: '', border: '', foreground: 'theme:White',
-      visible: true, text: PURCHASE PRODUCT, font_size: null, font: '', spacing_above: small,
+      visible: true, text: 'PURCHASE ', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
       bold: false, underline: false, icon: ''}
     name: label_title
@@ -29,7 +29,7 @@ components:
         grid_position: ZHFJEA,MZFSUE
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Purchase Date, font_size: 16, font: '', spacing_above: small,
+        visible: true, text: Purchase Date *, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
         bold: false, underline: false, icon: ''}
       name: label_purchase_date
@@ -44,7 +44,7 @@ components:
       layout_properties: {column: VUNPBK, grid_position: 'LLSQLT,RDXPUM'}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Product, font_size: 16, font: '', spacing_above: small,
+        visible: true, text: Product *, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
         bold: false, underline: false, icon: ''}
       name: label_product
@@ -71,11 +71,11 @@ components:
         bold: false
         underline: false
         include_placeholder: true
-      name: drop_down_product_name
+      name: drop_down_product
       layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Quantity Bought, font_size: 16, font: '', spacing_above: small,
+        visible: true, text: Quantity Bought *, font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
         bold: false, underline: false, icon: ''}
       name: label_quantity
@@ -87,7 +87,7 @@ components:
         border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
         font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
         italic: false, background: 'theme:White', bold: false, underline: false}
-      name: text_box_3
+      name: text_box_quantity_bought
       layout_properties: {column: RAVTZH, grid_position: 'XUUQIB,NNSODT'}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
