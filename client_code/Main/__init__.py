@@ -19,3 +19,6 @@ class Main(MainTemplate):
   def button_sales_click(self, **event_args):
     open_form('SalesDetails')
 
+  def button_purchase_click(self, **event_args):
+    open_form('PurchaseProduct')
+

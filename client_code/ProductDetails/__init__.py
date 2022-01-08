@@ -11,3 +11,7 @@ class ProductDetails(ProductDetailsTemplate):
 
     # Any code you write here will run when the form opens.
    
+
+  def button_close_click(self, **event_args):
+   open_form('Main')
+
