@@ -110,6 +110,12 @@ components:
         background: '', bold: false, underline: false, icon: 'fa:plus'}
       name: button_save
       layout_properties: {column: ENYQBO, grid_position: 'UEAXYG,WIWVTZ'}
+    - type: Spacer
+      properties: {height: 16}
+      name: spacer_1_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: KMFAEX,MYFHNS
   - type: Label
     properties: {role: null, align: center, tooltip: '', border: solid, foreground: 'theme:White',
       visible: true, text: VIEW PURCHASED ITEMS, font_size: null, font: '', spacing_above: small,
@@ -128,7 +134,8 @@ components:
       - {id: RAVTZH, title: Quantity Bought, data_key: quantity, $$hashKey: 'object:46461',
         expand: true}
       - {id: EAMDCP, title: Total, data_key: total, $$hashKey: 'object:46494'}
-      - {id: ENYQBO, title: '', data_key: '', $$hashKey: 'object:46496', width: '60'}
+      - {id: ENYQBO, title: '', data_key: '', $$hashKey: 'object:46496', width: '100',
+        expand: false}
       auto_header: true
       tooltip: ''
       border: solid
@@ -143,23 +150,18 @@ components:
     name: data_grid_1
     layout_properties: {grid_position: 'PPRADW,BGWOQY'}
     components:
-    - type: DataRowPanel
-      properties: {}
-      name: data_row_panel_1
-      layout_properties: {}
-      components: []
-    - type: Spacer
-      properties: {height: 32}
-      name: spacer_2
-      layout_properties: {}
     - type: RepeatingPanel
       properties: {spacing_above: none, spacing_below: none, item_template: PurchaseProduct.RowTemplate2}
       name: repeating_panel_1
       layout_properties: {}
-- type: Spacer
-  properties: {height: 16}
-  name: spacer_1_copy
-  layout_properties:
-    col_widths: {}
-    grid_position: BLWAOZ,CLLMNB
+  - type: Button
+    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: Close, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: 'fa:times'}
+    name: button_close
+    layout_properties:
+      col_widths: {}
+      grid_position: AXBXVE,LMYLPU
+    event_bindings: {click: button_close_click}
 is_package: true
