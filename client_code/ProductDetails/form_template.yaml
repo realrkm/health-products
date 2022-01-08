@@ -3,7 +3,9 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{}', spacing_below: small,
+    background: ''}
   name: card_1
   layout_properties: {grid_position: 'ZSYTWR,EUSZDN'}
   components:
@@ -14,84 +16,124 @@ components:
       bold: false, underline: false, icon: ''}
     name: label_title
     layout_properties: {grid_position: 'IMTJXA,YJGQHV'}
-  - type: Spacer
-    properties: {height: 32}
-    name: spacer_1
-    layout_properties: {grid_position: 'CYWETV,SEZUTH'}
+  - type: ColumnPanel
+    properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+      spacing_below: small, background: 'theme:Gray 300'}
+    name: column_panel_1
+    layout_properties: {grid_position: 'AWIAMU,WBJNQW'}
+    components:
+    - type: Spacer
+      properties: {height: 16}
+      name: spacer_1_copy_2
+      layout_properties:
+        col_widths: {}
+        grid_position: YPBRVQ,KARXTR
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: Product Name, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_product
+      layout_properties:
+        col_widths: {}
+        grid_position: NUGBEY,GZUGGP
+    - type: TextBox
+      properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Product Name,
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
+        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: text_box_1
+      layout_properties: {column: SHCSOI, grid_position: 'NUGBEY,CEOIIN'}
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: 'Distributor Price ', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_distributor_price
+      layout_properties:
+        col_widths: {}
+        grid_position: NXBHHI,NJIETM
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Distributor Price,
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
+        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: text_box_2
+      layout_properties: {column: EKNJTS, grid_position: 'NXBHHI,PFYMUB'}
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: Retail Price, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_retail_price
+      layout_properties:
+        col_widths: {}
+        grid_position: XTHDBB,MWQEZR
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Retail Price,
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
+        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: text_box_3
+      layout_properties: {grid_position: 'XTHDBB,BODHWN', column: TRDLEB}
+    - type: Button
+      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Save And New, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: 'fa:plus'}
+      name: button_save
+      layout_properties:
+        col_widths: {}
+        grid_position: UBSECR,FXHRCU
+    - type: Spacer
+      properties: {height: 16}
+      name: spacer_1_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: PQYRRM,BBCHRP
+  - type: Label
+    properties: {role: null, align: center, tooltip: '', border: solid, foreground: 'theme:White',
+      visible: true, text: VIEW PRODUCT DETAILS, font_size: 16, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+      bold: false, underline: false, icon: ''}
+    name: label_1
+    layout_properties:
+      col_widths: {}
+      grid_position: IIULNO,SHJLHT
   - type: DataGrid
     properties:
       role: null
       columns:
-      - {id: SHCSOI, title: Product Name, data_key: name, $$hashKey: 'object:10143',
-        expand: true}
+      - {id: SHCSOI, title: Product, data_key: name, $$hashKey: 'object:10143', expand: true}
       - {id: EKNJTS, title: Distributor Price, data_key: distributorPrice, $$hashKey: 'object:10144',
         expand: true}
-      - {id: TRDLEB, title: Retail Price, data_key: retailPrice, $$hashKey: 'object:10145'}
+      - {id: TRDLEB, title: Retail Price, data_key: retailPrice, $$hashKey: 'object:10145',
+        expand: true}
       - {id: INMITV, title: '', data_key: '', $$hashKey: 'object:10233', width: '60'}
       auto_header: true
       tooltip: ''
       border: solid
-      foreground: ''
+      foreground: theme:White
       rows_per_page: 100
       visible: true
       wrap_on: mobile
       show_page_controls: true
       spacing_above: small
       spacing_below: small
-      background: ''
+      background: theme:Black
     name: data_grid_1
     layout_properties: {grid_position: 'OUMUFR,JCVADF'}
     components:
-    - type: DataRowPanel
-      properties: {}
-      name: data_row_panel_1
-      layout_properties: {}
-      components:
-      - type: TextBox
-        properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Product Name,
-          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
-          font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false}
-        name: text_box_1
-        layout_properties: {column: SHCSOI, grid_position: 'HLQEQD,WFNQCX'}
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Distributor Price,
-          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
-          font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false}
-        name: text_box_2
-        layout_properties: {column: EKNJTS, grid_position: 'HLQEQD,WVPWJE'}
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Retail Price,
-          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
-          font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false}
-        name: text_box_3
-        layout_properties: {grid_position: 'OLYPGR,UMRWYL', column: TRDLEB}
-      - type: Button
-        properties: {role: circle-button, align: full, tooltip: '', border: '', enabled: true,
-          foreground: 'theme:White', visible: true, text: '', font_size: null, font: '',
-          spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-          background: 'theme:Primary 500', bold: false, underline: false, icon: 'fa:plus'}
-        name: button_add
-        layout_properties: {grid_position: 'OLYPGR,NITUBZ', column: INMITV}
-    - type: Spacer
-      properties: {height: 32}
-      name: spacer_2
-      layout_properties: {}
     - type: RepeatingPanel
       properties: {spacing_above: none, spacing_below: none, item_template: ProductDetails.RowTemplate1}
       name: repeating_panel_1
       layout_properties: {}
-  - type: Spacer
-    properties: {height: 32}
-    name: spacer_3
-    layout_properties: {grid_position: 'MONXLS,TAKPWE'}
   - type: Button
     properties: {role: primary-color, align: full, tooltip: '', border: solid, enabled: true,
       foreground: '', visible: true, text: Close, font_size: 16, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      underline: false, icon: 'fa:times'}
     name: button_close
     layout_properties: {grid_position: 'WYVAZR,WLMMOZ'}
     event_bindings: {click: button_close_click}
