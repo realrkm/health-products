@@ -1,10 +1,10 @@
 container: {type: DataRowPanel}
 components:
 - type: Button
-  properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
     foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:pencil'}
   name: button_edit
-  layout_properties: {column: INMITV}
+  layout_properties: {column: FGRJCK}
 is_package: true
