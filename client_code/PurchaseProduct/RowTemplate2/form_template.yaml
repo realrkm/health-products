@@ -2,7 +2,7 @@ container: {type: DataRowPanel}
 components:
 - type: Button
   properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Edit, font_size: null, font: '', spacing_above: small,
+    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:pencil'}
   name: button_1
