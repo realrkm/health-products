@@ -15,9 +15,108 @@ components:
     name: label_title
     layout_properties: {grid_position: 'IMTJXA,YJGQHV'}
   - type: Spacer
-    properties: {height: 32}
+    properties: {height: 16}
     name: spacer_1
     layout_properties: {grid_position: 'CYWETV,SEZUTH'}
+  - type: ColumnPanel
+    properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+      spacing_below: small, background: 'theme:Gray 200'}
+    name: column_panel_1
+    layout_properties: {grid_position: 'AQWAML,OENLBJ'}
+    components:
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: Purchase Date, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_purchase_date
+      layout_properties: {grid_position: 'LLSQLT,WBSVFG'}
+    - type: DatePicker
+      properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
+        placeholder: Select Purchase Date, border: '', enabled: true, foreground: '',
+        visible: true, font_size: null, font: '', spacing_above: small, spacing_below: small,
+        italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
+        format: '%d-%m-%y'}
+      name: date_picker_purchase
+      layout_properties: {column: VUNPBK, grid_position: 'LLSQLT,RDXPUM'}
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: Product, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_product
+      layout_properties:
+        col_widths: {}
+        grid_position: QUDXDW,TPRGCD
+    - type: DropDown
+      properties:
+        role: null
+        align: full
+        tooltip: ''
+        placeholder: Select Product Bought
+        border: ''
+        enabled: true
+        foreground: ''
+        items: []
+        visible: true
+        font_size: 16
+        font: ''
+        spacing_above: small
+        spacing_below: small
+        italic: false
+        background: ''
+        bold: false
+        underline: false
+        include_placeholder: true
+      name: drop_down_product_name
+      layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: Quantity Bought, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_quantity
+      layout_properties:
+        col_widths: {}
+        grid_position: XUUQIB,VUFMDF
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Quantity Bought,
+        border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
+        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
+        italic: false, background: 'theme:White', bold: false, underline: false}
+      name: text_box_3
+      layout_properties: {column: RAVTZH, grid_position: 'XUUQIB,NNSODT'}
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
+        visible: true, text: Total, font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+        bold: false, underline: false, icon: ''}
+      name: label_total
+      layout_properties:
+        col_widths: {}
+        grid_position: KFISEE,YEVOHN
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: solid, enabled: false, foreground: 'theme:Black', visible: true, text: '',
+        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
+        italic: false, background: 'theme:White', bold: false, underline: false}
+      name: text_box_4
+      layout_properties: {column: EAMDCP, grid_position: 'KFISEE,SGFSTJ'}
+    - type: Button
+      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Save And New, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: 'fa:plus'}
+      name: button_save
+      layout_properties: {column: ENYQBO, grid_position: 'UEAXYG,WIWVTZ'}
+  - type: Label
+    properties: {role: null, align: center, tooltip: '', border: solid, foreground: 'theme:White',
+      visible: true, text: VIEW PURCHASED ITEMS, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
+      bold: false, underline: false, icon: ''}
+    name: label_1
+    layout_properties: {grid_position: 'QZZITZ,WWEQMB'}
   - type: DataGrid
     properties:
       role: null
@@ -48,58 +147,7 @@ components:
       properties: {}
       name: data_row_panel_1
       layout_properties: {}
-      components:
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Quantity Bought,
-          border: solid, enabled: true, foreground: 'theme:Black', visible: true,
-          text: '', font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
-          italic: false, background: 'theme:White', bold: false, underline: false}
-        name: text_box_3
-        layout_properties: {column: RAVTZH}
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-          border: solid, enabled: false, foreground: 'theme:Black', visible: true,
-          text: '', font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
-          italic: false, background: 'theme:White', bold: false, underline: false}
-        name: text_box_4
-        layout_properties: {column: EAMDCP}
-      - type: Button
-        properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-          foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-          underline: false, icon: 'fa:plus'}
-        name: button_1
-        layout_properties: {column: ENYQBO}
-      - type: DatePicker
-        properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-          placeholder: Select Purchase Date, border: solid, enabled: true, foreground: 'theme:Black',
-          visible: true, font_size: null, font: '', spacing_above: small, spacing_below: small,
-          italic: false, date: '', min_date: '', background: 'theme:White', bold: false,
-          underline: false, format: '%d-%m-%y'}
-        name: date_picker_purchase
-        layout_properties: {column: VUNPBK}
-      - type: DropDown
-        properties:
-          role: null
-          align: full
-          tooltip: ''
-          placeholder: Select Product Bought
-          border: solid
-          enabled: true
-          foreground: theme:Black
-          items: []
-          visible: true
-          font_size: 16
-          font: ''
-          spacing_above: small
-          spacing_below: small
-          italic: false
-          background: theme:White
-          bold: false
-          underline: false
-          include_placeholder: true
-        name: drop_down_product_name
-        layout_properties: {column: EEUCME}
+      components: []
     - type: Spacer
       properties: {height: 32}
       name: spacer_2
@@ -108,4 +156,10 @@ components:
       properties: {spacing_above: none, spacing_below: none, item_template: PurchaseProduct.RowTemplate2}
       name: repeating_panel_1
       layout_properties: {}
+- type: Spacer
+  properties: {height: 16}
+  name: spacer_1_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: BLWAOZ,CLLMNB
 is_package: true
