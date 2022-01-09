@@ -1,0 +1,38 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: ColumnPanel
+  properties: {role: card, col_widths: '{}'}
+  name: card_1
+  layout_properties: {grid_position: 'KUNZDO,GARDLE'}
+  components:
+  - type: DataGrid
+    properties:
+      role: null
+      columns:
+      - {id: HZPQPE, title: Product, data_key: product, $$hashKey: 'object:2114',
+        expand: true}
+      - {id: MPPONZ, title: Stock Balance, data_key: stockBalance, $$hashKey: 'object:2115',
+        expand: true}
+      - {id: HPHYSW, title: Total Units Sold, data_key: totalUnitsSold, $$hashKey: 'object:2116',
+        expand: true}
+      auto_header: true
+      tooltip: ''
+      border: solid
+      foreground: theme:White
+      rows_per_page: 100
+      visible: true
+      wrap_on: never
+      show_page_controls: true
+      spacing_above: small
+      spacing_below: small
+      background: theme:Black
+    name: data_grid_1
+    layout_properties: {grid_position: 'IRQLSB,GIYFOF'}
+    components:
+    - type: RepeatingPanel
+      properties: {spacing_above: none, spacing_below: none, item_template: ProductsReport.RowTemplate5}
+      name: repeating_panel_1
+      layout_properties: {}
+is_package: true
