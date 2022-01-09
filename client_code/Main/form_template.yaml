@@ -73,6 +73,7 @@ components:
         italic: false, background: '', bold: false, underline: false, icon: ''}
       name: button_reports
       layout_properties: {grid_position: 'JVUMQO,BREXPY'}
+      event_bindings: {click: button_reports_click}
   - type: Spacer
     properties: {visible: true, spacing_above: small, spacing_below: small, height: '52',
       tooltip: ''}

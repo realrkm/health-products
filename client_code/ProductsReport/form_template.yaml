@@ -17,6 +17,8 @@ components:
         expand: true}
       - {id: HPHYSW, title: Total Units Sold, data_key: totalUnitsSold, $$hashKey: 'object:2116',
         expand: true}
+      - {id: EUIZIU, title: Total Sales, data_key: totalSales, $$hashKey: 'object:41389',
+        expand: true}
       auto_header: true
       tooltip: ''
       border: solid

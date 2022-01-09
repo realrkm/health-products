@@ -32,3 +32,19 @@ components:
       underline: false, icon: ''}
     name: button_sales
     layout_properties: {grid_position: 'VLMPHE,PRKQJU'}
+    event_bindings: {click: button_sales_click}
+  - type: Button
+    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: << BACK, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_back
+    layout_properties: {grid_position: 'WHKNCH,KBLKNT'}
+    event_bindings: {click: button_back_click}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: 'View Reports ', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_report
+  layout_properties: {slot: title}
