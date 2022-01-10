@@ -12,6 +12,13 @@ class Main(MainTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+    while anvil.users.get_user() is None:
+     anvil.users.login_with_form()
+      
+    self.refresh()
+  
+  def refresh(self, **event_args):
+    self.set_event_handler("x-refresh", self.refresh)
     
 
   def button_products_click(self, **event_args):
@@ -28,4 +35,9 @@ class Main(MainTemplate):
     
   def button_reports_click(self, **event_args):
     open_form('Reports')
+
+  def button_logout_click(self, **event_args):  
+    anvil.users.logout()
+    self.__init__()
+
 

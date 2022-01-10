@@ -9,6 +9,19 @@ components:
   name: card_1
   layout_properties: {grid_position: 'JUQZNI,DWMCAN'}
   components:
+  - type: ColumnPanel
+    properties: {col_widths: '{"HVPAAM":13}'}
+    name: column_panel_2
+    layout_properties: {grid_position: 'SWUIIM,ORNXJY'}
+    components:
+    - type: Button
+      properties: {role: primary-color, align: right, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Logout, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:sign-out'}
+      name: button_logout
+      layout_properties: {grid_position: 'KCXHRA,HVPAAM'}
+      event_bindings: {click: button_logout_click}
   - type: Label
     properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
       visible: true, text: My SUMA PRODUCTS, font_size: 16, font: '', spacing_above: small,
