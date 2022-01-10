@@ -27,6 +27,11 @@ db_schema:
     - name: signed_up
       admin_ui: {width: 200}
       type: datetime
+  tbl_productdetails:
+    title: Table 2
+    client: none
+    server: full
+    columns: []
 startup: {type: form, module: Main}
 name: My Suma Products
 startup_form: null
