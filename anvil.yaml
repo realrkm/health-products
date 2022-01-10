@@ -31,7 +31,10 @@ db_schema:
     title: Table 2
     client: none
     server: full
-    columns: []
+    columns:
+    - name: Product
+      admin_ui: {width: 200}
+      type: string
 startup: {type: form, module: Main}
 name: My Suma Products
 startup_form: null
