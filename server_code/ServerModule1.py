@@ -11,4 +11,9 @@ import anvil.tz
 def addProducts(product, distributorprice,retailprice):
   app_tables.tbl_productdetails.add_row(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=f'{datetime.now(anvil.tz.tzlocal()).strftime("%d-%m-%Y %H:%M:%S")}')
   
+
+@anvil.server.callable
+def checkduplicateproduct(product):
+  result = app_tables.tbl_productdetails.search(Product=product)
+  return result
    
