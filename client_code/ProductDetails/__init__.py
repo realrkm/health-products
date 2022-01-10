@@ -20,6 +20,21 @@ class ProductDetails(ProductDetailsTemplate):
   def button_save_click(self, **event_args):
     product = self.text_box_product_name.text
     distributorprice = self.text_box_distributor_price.text
-    retailprice = self.
-    anvil.server.call('addProducts', product, distributorprice, retailprice)
-
+    retailprice = self.text_box_retail_price.text
+    
+    if product and distributorprice and retailprice:
+      if product == anvil.server.call_s('checkduplicateproduct'):
+        alert()
+      
+    elif product is None:
+      alert("Please enter product name to continue")
+    elif distributorprice is None:
+      alert("Please enter distibutor price to continue")
+    elif retailprice is None:
+      alert("Please enter retail price to continue")
+    else:
+      anvil.server.call('addProducts', product, distributorprice, retailprice)
+      alert('Product Details Added Successfully')
+      self.text_box_product_name.text = None
+      self.text_box_distributor_price.text = None
+      self.text_box_retail_price.text = None

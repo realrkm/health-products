@@ -10,5 +10,5 @@ import anvil.tz
 @anvil.server.callable
 def addProducts(product, distributorprice,retailprice):
   app_tables.tbl_productdetails.add_row(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=f'{datetime.now(anvil.tz.tzlocal()).strftime("%d-%m-%Y %H:%M:%S")}')
-  alert('Product Details Added Successfully')
+  
    
