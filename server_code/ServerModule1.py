@@ -14,6 +14,7 @@ def addProducts(product, distributorprice,retailprice):
   
 @anvil.server.callable
 def checkduplicateproduct(product):
-  result = app_tables.tbl_productdetails.search(Product == q.ilike(product))
-  return result
+  for row in app_tables.tbl_productdetails.search():
+    if row['Product'] == product:
+      return product
    

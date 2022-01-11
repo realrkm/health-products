@@ -21,9 +21,7 @@ class ProductDetails(ProductDetailsTemplate):
     product = self.text_box_product_name.text
     distributorprice = self.text_box_distributor_price.text
     retailprice = self.text_box_retail_price.text
-    
-    print(anvil.server.call_s('checkduplicateproduct', product))
-    
+        
     if product == '' or product.isspace():
       alert("Please enter product name to continue")
     elif distributorprice is None:
@@ -34,7 +32,7 @@ class ProductDetails(ProductDetailsTemplate):
         alert(f'{self.text_box_product_name.text} exists in the system. Please add another product.')
         self.text_box_product_name.text = None
     elif product and distributorprice and retailprice:
-      anvil.server.call('addProducts', product, distributorprice, retailprice)
+      anvil.server.call('addProducts', product.lower(), distributorprice, retailprice)
       alert('Product Details Added Successfully')
       self.text_box_product_name.text = None
       self.text_box_distributor_price.text = None
