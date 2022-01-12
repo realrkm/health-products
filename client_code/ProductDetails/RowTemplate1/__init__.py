@@ -14,7 +14,11 @@ class RowTemplate1(RowTemplate1Template):
     # Any code you write here will run when the form opens.
 
   def button_edit_click(self, **event_args):
-    self.data_row_panel_edit_details.visible=False
+    self.l
+    self.text_box_product.visible= False
+    self.text_box_distributor_price.visible = False
+    self.text_box_retail_price.visible=False
+    self.button_edit.visible = False
     self.data_row_panel_save_details.visible=True
 
   def button_save_click(self, **event_args):
@@ -36,7 +40,11 @@ class RowTemplate1(RowTemplate1Template):
       anvil.server.call_s('UpdateProducts', oldproduct.lower(), olddistributorprice, oldretailprice,product.lower(), distributorprice, retailprice)
       alert("Product updated successfully")
       self.data_row_panel_save_details.visible = False
-      self.data_row_panel_edit_details.visible = True
+      self.text_box_product.visible= True
+      self.text_box_distributor_price.visible = True
+      self.text_box_retail_price.visible = True
+      self.button_edit.visible = False
+    
       self.refresh_data_bindings()
       self.parent.raise_event('x-refresh-subjects')
 
