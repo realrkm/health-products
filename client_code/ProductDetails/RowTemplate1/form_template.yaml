@@ -15,13 +15,19 @@ components:
     name: text_box_distributor_price
     layout_properties: {column: GXFLUN}
     data_bindings:
-    - {property: text, code: 'self.item[''DistributorPrice'']', writeback: true}
+    - {property: text, code: 'self.item[''DistributorPrice'']', writeback: false}
   - type: TextBox
     properties: {}
     name: text_box_retail_price
     layout_properties: {column: ITDMWJ}
     data_bindings:
-    - {property: text, code: 'self.item[''RetailPrice'']', writeback: true}
+    - {property: text, code: 'self.item[''RetailPrice'']', writeback: false}
+  - type: TextBox
+    properties: {}
+    name: text_box_product
+    layout_properties: {column: YPIYZN}
+    data_bindings:
+    - {property: text, code: 'self.item[''Product'']', writeback: false}
   - type: Button
     properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
@@ -30,12 +36,6 @@ components:
     name: button_edit
     layout_properties: {column: FGRJCK}
     event_bindings: {click: button_edit_click}
-  - type: TextBox
-    properties: {}
-    name: text_box_product
-    layout_properties: {column: YPIYZN}
-    data_bindings:
-    - {property: text, code: 'self.item[''Product'']', writeback: true}
 - type: DataRowPanel
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', auto_display_data: true,
     visible: false, item: null, font_size: null, font: '', spacing_above: none, spacing_below: none,
@@ -48,19 +48,19 @@ components:
     name: text_box_edit_product
     layout_properties: {column: YPIYZN}
     data_bindings:
-    - {property: text, code: 'self.item[''Product'']', writeback: true}
+    - {property: text, code: 'self.item[''Product'']', writeback: false}
   - type: TextBox
     properties: {}
     name: text_box_edit_distributor_price
     layout_properties: {column: GXFLUN}
     data_bindings:
-    - {property: text, code: 'self.item[''DistributorPrice'']', writeback: true}
+    - {property: text, code: 'self.item[''DistributorPrice'']', writeback: false}
   - type: TextBox
     properties: {}
     name: text_box_edit_retail_price
     layout_properties: {column: ITDMWJ}
     data_bindings:
-    - {property: text, code: 'self.item[''RetailPrice'']', writeback: true}
+    - {property: text, code: 'self.item[''RetailPrice'']', writeback: false}
   - type: Button
     properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,

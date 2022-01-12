@@ -1,0 +1,7 @@
+container: {type: DataRowPanel}
+components:
+- type: DataRowPanel
+  properties: {}
+  name: data_row_panel_1
+  layout_properties: {column: GXFLUN}
+is_package: true
