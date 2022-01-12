@@ -8,6 +8,10 @@ import anvil.tz
 
 
 @anvil.server.callable
+def fetchproducts():
+  return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
+
+@anvil.server.callable
 def addProducts(product, distributorprice,retailprice):
   app_tables.tbl_productdetails.add_row(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
@@ -18,6 +22,5 @@ def checkduplicateproduct(product):
       return product
 
 @anvil.server.callable
-def UpdateProducts(oldproduct, olddistributorprice, oldretailprice, product, distributorprice,retailprice):
-  updaterow = app_tables.tbl_productdetails.search(Product=oldproduct,DistributorPrice=olddistributorprice,RetailPrice=oldretailprice,User=anvil.users.get_user())
-  updaterow.update(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
+def UpdateProducts(productrow, product, distributorprice,retailprice):
+  productrow.update(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')

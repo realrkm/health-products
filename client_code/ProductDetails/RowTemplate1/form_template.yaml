@@ -6,9 +6,10 @@ container:
     italic: false, background: '', bold: false, underline: false}
 components:
 - type: DataRowPanel
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', auto_display_data: true,
-    visible: false, item: null, font_size: null, font: '', spacing_above: none, spacing_below: none,
-    italic: false, background: '', bold: false, underline: false}
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: 'theme:Black',
+    auto_display_data: true, visible: false, item: null, font_size: null, font: '',
+    spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
+    bold: false, underline: false}
   name: data_row_panel_save_details
   layout_properties: {column: null}
   components:
@@ -37,7 +38,7 @@ components:
     data_bindings:
     - {property: text, code: 'self.item[''RetailPrice'']', writeback: false}
   - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: 'fa:floppy-o'}
@@ -45,7 +46,7 @@ components:
     layout_properties: {column: FGRJCK}
     event_bindings: {click: button_save_click}
 - type: Button
-  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+  properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
     foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:pencil'}

@@ -73,6 +73,8 @@ components:
         include_placeholder: true
       name: drop_down_product
       layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
+      data_bindings:
+      - {property: selected_value, code: 'self.item['''']', writeback: false}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Quantity Bought *, font_size: 16, font: '', spacing_above: small,
