@@ -9,12 +9,6 @@ components:
   components:
   - type: TextBox
     properties: {}
-    name: text_box_product
-    layout_properties: {column: YPIYZN}
-    data_bindings:
-    - {property: text, code: 'self.item[''Product'']', writeback: true}
-  - type: TextBox
-    properties: {}
     name: text_box_distributor_price
     layout_properties: {column: GXFLUN}
     data_bindings:
@@ -33,6 +27,12 @@ components:
     name: button_edit
     layout_properties: {column: FGRJCK}
     event_bindings: {click: button_edit_click}
+  - type: TextBox
+    properties: {}
+    name: text_box_product
+    layout_properties: {column: YPIYZN}
+    data_bindings:
+    - {property: text, code: 'self.item[''Product'']', writeback: true}
 - type: DataRowPanel
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', auto_display_data: true,
     visible: false, item: null, font_size: null, font: '', spacing_above: none, spacing_below: none,
