@@ -14,4 +14,25 @@ class RowTemplate1(RowTemplate1Template):
     # Any code you write here will run when the form opens.
 
   def button_edit_click(self, **event_args):
+    self.data_row_panel_edit_details.visible=False
+    self.data_row_panel_save_details.visible=True
+
+  def button_save_click(self, **event_args):
+    product = self.text_box_edit_product.text
+    distributorprice = self.text_box_edit_distributor_price.text
+    retailprice = self.text_box_edit_retail_price.text
     
+    if product == '' or product.isspace():
+      alert("Please enter product name to continue")
+    elif distributorprice is None:
+      alert("Please enter distributor price to continue")
+    elif retailprice is None:
+      alert("Please enter retail price to continue")
+    elif product and distributorprice and retailprice:
+      anvil.server.call('UpdateProducts', product.lower(), distributorprice, retailprice)
+      self.data_row_panel_save_details.visible = False
+      self.data_row_panel_edit_details.visible = True
+      self.refresh_data_bindings()
+      self.parent.raise_event('x-refresh-subjects')
+
+  

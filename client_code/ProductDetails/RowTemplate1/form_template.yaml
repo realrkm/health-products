@@ -2,31 +2,62 @@ container:
   type: DataRowPanel
   data_bindings: []
 components:
-- type: Button
-  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:pencil'}
-  name: button_edit
-  layout_properties: {column: FGRJCK}
-  event_bindings: {click: button_edit_click}
 - type: DataRowPanel
   properties: {}
+  name: data_row_panel_edit_details
+  layout_properties: {column: null}
+  components:
+  - type: TextBox
+    properties: {}
+    name: text_box_product
+    layout_properties: {column: YPIYZN}
+    data_bindings:
+    - {property: text, code: 'self.item[''Product'']', writeback: true}
+  - type: TextBox
+    properties: {}
+    name: text_box_distributor_price
+    layout_properties: {column: GXFLUN}
+    data_bindings:
+    - {property: text, code: 'self.item[''DistributorPrice'']', writeback: true}
+  - type: TextBox
+    properties: {}
+    name: text_box_retail_price
+    layout_properties: {column: ITDMWJ}
+    data_bindings:
+    - {property: text, code: 'self.item[''RetailPrice'']', writeback: true}
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: 'fa:pencil'}
+    name: button_edit
+    layout_properties: {column: FGRJCK}
+    event_bindings: {click: button_edit_click}
+- type: DataRowPanel
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', auto_display_data: true,
+    visible: false, item: null, font_size: null, font: '', spacing_above: none, spacing_below: none,
+    italic: false, background: '', bold: false, underline: false}
   name: data_row_panel_save_details
   layout_properties: {column: null}
   components:
   - type: TextBox
     properties: {}
-    name: text_box_1
+    name: text_box_edit_product
     layout_properties: {column: YPIYZN}
+    data_bindings:
+    - {property: text, code: 'self.item[''Product'']', writeback: true}
   - type: TextBox
     properties: {}
-    name: text_box_2
+    name: text_box_edit_distributor_price
     layout_properties: {column: GXFLUN}
+    data_bindings:
+    - {property: text, code: 'self.item[''DistributorPrice'']', writeback: true}
   - type: TextBox
     properties: {}
-    name: text_box_3
+    name: text_box_edit_retail_price
     layout_properties: {column: ITDMWJ}
+    data_bindings:
+    - {property: text, code: 'self.item[''RetailPrice'']', writeback: true}
   - type: Button
     properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
@@ -34,4 +65,5 @@ components:
       underline: false, icon: 'fa:floppy-o'}
     name: button_save
     layout_properties: {column: FGRJCK}
+    event_bindings: {click: button_save_click}
 is_package: true
