@@ -12,8 +12,12 @@ class ProductDetails(ProductDetailsTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-   
-
+    self.repeating_panel_1.items = app_tables.tbl_productdetails.search(User=anvil.users.get_user())
+    self.refresh()
+    
+  def refresh(self, **event_args):
+    self.set_event_handler("x-refresh", self.refresh)
+    
   def button_close_click(self, **event_args):
    open_form('Main')
 
@@ -37,4 +41,7 @@ class ProductDetails(ProductDetailsTemplate):
       self.text_box_product_name.text = None
       self.text_box_distributor_price.text = None
       self.text_box_retail_price.text = None
+      
+      self.repeating_panel_1.items = app_tables.tbl_productdetails.search(User=anvil.users.get_user())
+      
     

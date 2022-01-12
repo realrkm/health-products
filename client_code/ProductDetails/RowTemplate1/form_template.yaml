@@ -1,4 +1,6 @@
-container: {type: DataRowPanel}
+container:
+  type: DataRowPanel
+  data_bindings: []
 components:
 - type: Button
   properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
@@ -7,4 +9,29 @@ components:
     underline: false, icon: 'fa:pencil'}
   name: button_edit
   layout_properties: {column: FGRJCK}
+  event_bindings: {click: button_edit_click}
+- type: DataRowPanel
+  properties: {}
+  name: data_row_panel_save_details
+  layout_properties: {column: null}
+  components:
+  - type: TextBox
+    properties: {}
+    name: text_box_1
+    layout_properties: {column: YPIYZN}
+  - type: TextBox
+    properties: {}
+    name: text_box_2
+    layout_properties: {column: GXFLUN}
+  - type: TextBox
+    properties: {}
+    name: text_box_3
+    layout_properties: {column: ITDMWJ}
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: 'fa:floppy-o'}
+    name: button_save
+    layout_properties: {column: FGRJCK}
 is_package: true

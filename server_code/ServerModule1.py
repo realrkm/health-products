@@ -17,4 +17,5 @@ def checkduplicateproduct(product):
   for row in app_tables.tbl_productdetails.search():
     if row['Product'] == product:
       return product
-   
+
+    

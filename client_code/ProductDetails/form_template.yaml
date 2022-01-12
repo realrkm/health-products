@@ -1,6 +1,7 @@
 container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
+  data_bindings: []
 components:
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
@@ -108,11 +109,11 @@ components:
     properties:
       role: null
       columns:
-      - {id: YPIYZN, title: Product, data_key: productName, $$hashKey: 'object:1678',
+      - {id: YPIYZN, title: Product, data_key: Product, $$hashKey: 'object:1678',
         expand: true}
-      - {id: GXFLUN, title: Distributor Price, data_key: distributorPrice, $$hashKey: 'object:1679',
+      - {id: GXFLUN, title: Distributor Price, data_key: DistributorPrice, $$hashKey: 'object:1679',
         expand: true}
-      - {id: ITDMWJ, title: Retail Price, data_key: retailPrice, $$hashKey: 'object:1680',
+      - {id: ITDMWJ, title: Retail Price, data_key: RetailPrice, $$hashKey: 'object:1680',
         expand: true}
       - {id: FGRJCK, title: '', data_key: '', $$hashKey: 'object:1714', width: '60'}
       auto_header: true
@@ -133,6 +134,7 @@ components:
       properties: {spacing_above: none, spacing_below: none, item_template: ProductDetails.RowTemplate1}
       name: repeating_panel_1
       layout_properties: {}
+      data_bindings: []
   - type: Button
     properties: {role: primary-color, align: full, tooltip: '', border: solid, enabled: true,
       foreground: '', visible: true, text: Close, font_size: 16, font: '', spacing_above: small,

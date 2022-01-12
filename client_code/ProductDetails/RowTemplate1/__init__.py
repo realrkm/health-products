@@ -12,3 +12,6 @@ class RowTemplate1(RowTemplate1Template):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+
+  def button_edit_click(self, **event_args):
+    
