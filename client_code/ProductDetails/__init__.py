@@ -37,3 +37,4 @@ class ProductDetails(ProductDetailsTemplate):
       self.text_box_product_name.text = None
       self.text_box_distributor_price.text = None
       self.text_box_retail_price.text = None
+    
