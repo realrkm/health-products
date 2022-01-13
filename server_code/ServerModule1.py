@@ -41,3 +41,7 @@ def fetchPurchase():
 def updatePurchase(purchaserow, date, product, quantity, total):
   purchaserow.update(Date=date, Product=product, Quantity=quantity, Total=total,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
+@anvil.server.callable
+def BoughtProducts(): #list of purchased items without duplication
+  
+  

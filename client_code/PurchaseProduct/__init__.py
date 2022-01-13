@@ -5,7 +5,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-from datetime import datetime
+import datetime
 
 class PurchaseProduct(PurchaseProductTemplate):
   def __init__(self, **properties):
@@ -43,6 +43,8 @@ class PurchaseProduct(PurchaseProductTemplate):
     
     if purchasedate is None:
       alert("Please enter purchase date to continue")
+    elif purchasedate > datetime.date.today():
+      alert("Sorry, future date not allowed")
     elif product is None:
       alert("Please select purchased product to continue")
     elif quantity is None:
