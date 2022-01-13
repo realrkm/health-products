@@ -45,10 +45,12 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: true
+      include_placeholder: false
     name: drop_down_product
     layout_properties: {column: UWAPXU}
-    data_bindings: []
+    data_bindings:
+    - {property: selected_value, code: 'self.item[''Product'']', writeback: false}
+    event_bindings: {change: drop_down_product_change}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
@@ -57,6 +59,7 @@ components:
     name: text_box_quantity
     layout_properties: {column: DIWVJI}
     data_bindings: []
+    event_bindings: {change: text_box_quantity_change}
   - type: Button
     properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
@@ -64,6 +67,7 @@ components:
       underline: false, icon: 'fa:save'}
     name: btnSave
     layout_properties: {column: QMAJFX}
+    event_bindings: {click: btnSave_click}
   - type: Label
     properties: {}
     name: lblTotal2

@@ -49,12 +49,8 @@ class PurchaseProduct(PurchaseProductTemplate):
     elif purchasedate and product and quantity:
       anvil.server.call_s('addPurchase', purchasedate, product,quantity, total)
       alert("Purchase Details Added Successfully")
-      self.date_picker_purchase.date = None
-      self.drop_down_product.selected_value = None
-      self.text_box_quantity_bought.text = None
-      self.text_box_total.text = None
       
-      #Reopen form to refresh and sort purchase items
+      #Reopen form to sort and refresh purchase items
       open_form('PurchaseProduct')
       
   def button_close_click(self, **event_args):

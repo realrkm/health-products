@@ -38,10 +38,9 @@ class ProductDetails(ProductDetailsTemplate):
     elif product and distributorprice and retailprice:
       anvil.server.call_s('addProducts', product.capitalize(), distributorprice, retailprice)
       alert('Product Details Added Successfully')
-      self.text_box_product_name.text = None
-      self.text_box_distributor_price.text = None
-      self.text_box_retail_price.text = None
-      
-      self.repeating_panel_1.items = anvil.server.call_s('fetchProducts')
+           
+      #reopen form to sort and refresh product details repeating panel
+      open_form('ProductDetails')
+
       
     
