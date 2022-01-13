@@ -31,7 +31,7 @@ components:
       role: null
       align: full
       tooltip: ''
-      placeholder: Select purchased product
+      placeholder: ''
       border: ''
       enabled: true
       foreground: ''

@@ -13,9 +13,17 @@ class RowTemplate2(RowTemplate2Template):
 
     # Any code you write here will run when the form opens.
     self.lblDate.text = self.item['Date']
+    self.date_picker_1.date = self.item['Date']
+    
     self.lblProduct.text = self.item['Product']['Product']
+    self.drop_down_product.items = [(row['Product'], row) for row in anvil.server.call_s('selectpurchasedproducts')]
+    self.drop_down_product.selected_value = self.item['Product']['Product']
+    
     self.lblQuantity.text = self.item['Quantity']
+    self.text_box_quantity.text = self.item['Quantity']
+    
     self.lblTotal.text = self.item['Total']
+    self.lblTotal2.text = self.item['Total']
     
   def btnEdit_click(self, **event_args):
     self.btnEdit.visible = False

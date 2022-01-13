@@ -14,9 +14,7 @@ class PurchaseProduct(PurchaseProductTemplate):
     # Any code you write here will run when the form opens.
     self.drop_down_product.items = [(row['Product'], row) for row in anvil.server.call_s('selectpurchasedproducts')]
     self.repeating_panel_1.items = anvil.server.call_s('fetchPurchase')
-    #for values in anvil.server.call_s('fetchPurchase'):
-      #self.repeating_panel_1.items = ({'Date':values['Date'],'Product':values['Product']['Product'], 'Quantity':values['Quantity'],'Total':values['Total']})
- 
+    
     self.refresh()
     
   def refresh(self, **event_args):
@@ -56,7 +54,8 @@ class PurchaseProduct(PurchaseProductTemplate):
       self.text_box_quantity_bought.text = None
       self.text_box_total.text = None
       
-      
+      #Reopen form to refresh and sort purchase items
+      open_form('PurchaseProduct')
       
   def button_close_click(self, **event_args):
     open_form('Main')
