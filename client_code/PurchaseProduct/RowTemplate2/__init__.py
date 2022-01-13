@@ -12,6 +12,10 @@ class RowTemplate2(RowTemplate2Template):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+    self.lblDate.text = self.item['Date']
+    self.lblProduct.text = self.item['Product']['Product']
+    self.lblQuantity.text = self.item['Quantity']
+    self.lblTotal.text = self.item['Total']
     
   def btnEdit_click(self, **event_args):
     self.btnEdit.visible = False

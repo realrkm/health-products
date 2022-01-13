@@ -13,13 +13,10 @@ class PurchaseProduct(PurchaseProductTemplate):
 
     # Any code you write here will run when the form opens.
     self.drop_down_product.items = [(row['Product'], row) for row in anvil.server.call_s('selectpurchasedproducts')]
-
-    for values in anvil.server.call_s('fetchPurchase'):
-      for items in values['Product']:
-        if items[0] == "Product":
-          self.repeating_panel_1.items = ({'Date':values['Date'],'Product':items[1], 'Quantity':values['Quantity'],'Total':values['Total']})
-    
-    
+    self.repeating_panel_1.items = anvil.server.call_s('fetchPurchase')
+    #for values in anvil.server.call_s('fetchPurchase'):
+      #self.repeating_panel_1.items = ({'Date':values['Date'],'Product':values['Product']['Product'], 'Quantity':values['Quantity'],'Total':values['Total']})
+ 
     self.refresh()
     
   def refresh(self, **event_args):
