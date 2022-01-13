@@ -8,7 +8,7 @@ import anvil.tz
 
 
 @anvil.server.callable
-def fetchproducts():
+def fetchProducts():
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
 
 @anvil.server.callable
@@ -28,5 +28,11 @@ def UpdateProducts(productrow, product, distributorprice,retailprice):
 @anvil.server.callable
 def selectpurchasedproducts():
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
-    
+
+@anvil.server.callable
+def addPurchase(date, product, quantity, total):
+  app_tables.tbl_productpurchase.add_row(Date=date, Product=product, Quantity=quantity, Total=total,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
+@anvil.server.callable
+def fetchPurchase():
+  return app_tables.tbl_productpurchase.search(tables.order_by("Date",ascending=False),tables.order_by("Product", ascending=True),User=anvil.users.get_user())

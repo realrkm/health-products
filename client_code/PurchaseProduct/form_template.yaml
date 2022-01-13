@@ -133,32 +133,31 @@ components:
     properties:
       role: null
       columns:
-      - {id: VUNPBK, title: Date, data_key: purchaseDate, $$hashKey: 'object:46459',
+      - {id: VUNPBK, title: Date, data_key: Date, $$hashKey: 'object:46459', expand: true}
+      - {id: EEUCME, title: Product, data_key: Product, $$hashKey: 'object:46460',
         expand: true}
-      - {id: EEUCME, title: Product, data_key: product, $$hashKey: 'object:46460',
+      - {id: RAVTZH, title: Quantity, data_key: Quantity, $$hashKey: 'object:46461',
         expand: true}
-      - {id: RAVTZH, title: Quantity, data_key: quantity, $$hashKey: 'object:46461',
-        expand: true}
-      - {id: EAMDCP, title: Total, data_key: total, $$hashKey: 'object:46494', expand: true}
+      - {id: EAMDCP, title: Total, data_key: Total, $$hashKey: 'object:46494', expand: true}
       - {id: ENYQBO, title: '', data_key: '', $$hashKey: 'object:46496', width: '62',
         expand: false}
       auto_header: true
       tooltip: ''
       border: solid
-      foreground: theme:White
+      foreground: ''
       rows_per_page: 100
       visible: true
       wrap_on: never
       show_page_controls: true
       spacing_above: small
       spacing_below: small
-      background: theme:Black
+      background: ''
     name: data_grid_1
     layout_properties: {grid_position: 'PPRADW,BGWOQY'}
     components:
     - type: RepeatingPanel
-      properties: {role: null, tooltip: '', border: solid, foreground: '', items: null,
-        visible: true, spacing_above: none, spacing_below: none, item_template: PurchaseProduct.RowTemplate2,
+      properties: {role: null, tooltip: '', border: solid, foreground: 'theme:White',
+        items: null, visible: true, spacing_above: none, spacing_below: none, item_template: PurchaseProduct.RowTemplate2,
         background: ''}
       name: repeating_panel_1
       layout_properties: {}

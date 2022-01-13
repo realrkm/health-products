@@ -48,9 +48,9 @@ db_schema:
     - name: DateCreated
       admin_ui: {width: 200}
       type: string
-  productpurchase:
+  tbl_productpurchase:
     title: ProductPurchase
-    client: none
+    client: search
     server: full
     columns:
     - name: Date

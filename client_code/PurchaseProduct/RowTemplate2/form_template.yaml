@@ -5,11 +5,12 @@ components:
     foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:pencil'}
-  name: button_1
+  name: button_edit
   layout_properties: {column: ENYQBO}
+  event_bindings: {click: button_edit_click}
 - type: DataRowPanel
   properties: {role: null, align: left, tooltip: '', border: '', foreground: 'theme:Black',
-    auto_display_data: true, visible: true, item: null, font_size: null, font: '',
+    auto_display_data: true, visible: false, item: null, font_size: null, font: '',
     spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
     bold: false, underline: false}
   name: data_row_panel_save_details
