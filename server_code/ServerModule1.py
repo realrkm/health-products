@@ -43,5 +43,5 @@ def updatePurchase(purchaserow, date, product, quantity, total):
   
 @anvil.server.callable
 def BoughtProducts(): #list of purchased items without duplication
-  
+  pass
   
