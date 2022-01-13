@@ -1,65 +1,94 @@
-container: {type: DataRowPanel}
+container:
+  type: DataRowPanel
+  data_bindings: []
 components:
 - type: Button
-  properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
     foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:pencil'}
-  name: button_edit
-  layout_properties: {column: ENYQBO}
-  event_bindings: {click: button_edit_click}
+  name: btnEdit
+  layout_properties: {column: QMAJFX}
+  event_bindings: {click: btnEdit_click}
 - type: DataRowPanel
   properties: {role: null, align: left, tooltip: '', border: '', foreground: 'theme:Black',
     auto_display_data: true, visible: false, item: null, font_size: null, font: '',
     spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
     bold: false, underline: false}
-  name: data_row_panel_save_details
+  name: data_row_panel_saveDetails
   layout_properties: {column: null}
   components:
+  - type: DatePicker
+    properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
+      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
+      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
+      min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
+    name: date_picker_1
+    layout_properties: {column: TPJWAH}
+    data_bindings: []
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Select purchased product
+      border: ''
+      enabled: true
+      foreground: ''
+      items: ['']
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: drop_down_product
+    layout_properties: {column: UWAPXU}
+    data_bindings: []
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_edit_quantity
-    layout_properties: {column: RAVTZH}
-  - type: DatePicker
-    properties: {}
-    name: date_picker_edit_date
-    layout_properties: {column: VUNPBK}
-  - type: DropDown
-    properties: {}
-    name: drop_down_edit_product
-    layout_properties: {column: EEUCME}
+    name: text_box_quantity
+    layout_properties: {column: DIWVJI}
+    data_bindings: []
   - type: Button
     properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: 'fa:save'}
-    name: button_saveDetails
-    layout_properties: {column: ENYQBO}
+    name: btnSave
+    layout_properties: {column: QMAJFX}
+  - type: Label
+    properties: {}
+    name: lblTotal2
+    layout_properties: {column: TXQDZT}
+    data_bindings: []
 - type: Label
   properties: {}
   name: lblDate
-  layout_properties: {column: VUNPBK}
-  data_bindings:
-  - {property: text, code: 'self.item[''Date'']'}
+  layout_properties: {column: TPJWAH}
+  data_bindings: []
 - type: Label
-  properties: {}
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
   name: lblProduct
-  layout_properties: {column: EEUCME}
-  data_bindings:
-  - {property: text, code: 'self.item[''Product'']'}
+  layout_properties: {column: UWAPXU}
+  data_bindings: []
 - type: Label
   properties: {}
   name: lblQuantity
-  layout_properties: {column: RAVTZH}
-  data_bindings:
-  - {property: text, code: 'self.item[''Quantity'']'}
+  layout_properties: {column: DIWVJI}
+  data_bindings: []
 - type: Label
   properties: {}
   name: lblTotal
-  layout_properties: {column: EAMDCP}
-  data_bindings:
-  - {property: text, code: 'self.item[''Total'']'}
+  layout_properties: {column: TXQDZT}
+  data_bindings: []
 is_package: true

@@ -50,7 +50,7 @@ db_schema:
       type: string
   tbl_productpurchase:
     title: ProductPurchase
-    client: search
+    client: none
     server: full
     columns:
     - name: Date

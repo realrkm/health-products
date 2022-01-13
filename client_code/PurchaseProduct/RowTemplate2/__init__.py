@@ -12,7 +12,7 @@ class RowTemplate2(RowTemplate2Template):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-
-  def button_edit_click(self, **event_args):
-    self.data_row_panel_save_details.visible = True
-    self.button_edit.visible = False
+    
+  def btnEdit_click(self, **event_args):
+    self.btnEdit.visible = False
+    self.data_row_panel_saveDetails.visible = True
