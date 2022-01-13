@@ -32,11 +32,11 @@ class ProductDetails(ProductDetailsTemplate):
       alert("Please enter distributor price to continue")
     elif retailprice is None:
       alert("Please enter retail price to continue")
-    elif product.lower() == anvil.server.call_s('checkduplicateproduct', product.lower()):
+    elif product.capitalize() == anvil.server.call_s('checkduplicateproduct', product.capitalize()):
         alert(f'{self.text_box_product_name.text} exists in the system. Please add another product.')
         self.text_box_product_name.text = None
     elif product and distributorprice and retailprice:
-      anvil.server.call('addProducts', product.lower(), distributorprice, retailprice)
+      anvil.server.call('addProducts', product.capitalize(), distributorprice, retailprice)
       alert('Product Details Added Successfully')
       self.text_box_product_name.text = None
       self.text_box_distributor_price.text = None

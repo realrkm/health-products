@@ -73,8 +73,7 @@ components:
         include_placeholder: true
       name: drop_down_product
       layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
-      data_bindings:
-      - {property: selected_value, code: 'self.item['''']', writeback: false}
+      data_bindings: []
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Quantity Bought *, font_size: 16, font: '', spacing_above: small,
@@ -138,7 +137,7 @@ components:
       - {id: RAVTZH, title: Quantity, data_key: quantity, $$hashKey: 'object:46461',
         expand: true}
       - {id: EAMDCP, title: Total, data_key: total, $$hashKey: 'object:46494', expand: true}
-      - {id: ENYQBO, title: '', data_key: '', $$hashKey: 'object:46496', width: '60',
+      - {id: ENYQBO, title: '', data_key: '', $$hashKey: 'object:46496', width: '62',
         expand: false}
       auto_header: true
       tooltip: ''

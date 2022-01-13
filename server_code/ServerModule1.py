@@ -24,3 +24,9 @@ def checkduplicateproduct(product):
 @anvil.server.callable
 def UpdateProducts(productrow, product, distributorprice,retailprice):
   productrow.update(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
+  
+@anvil.server.callable
+def selectpurchasedproducts():
+  return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
+    
+  

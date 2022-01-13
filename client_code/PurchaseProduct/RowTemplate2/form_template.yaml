@@ -7,4 +7,34 @@ components:
     underline: false, icon: 'fa:pencil'}
   name: button_1
   layout_properties: {column: ENYQBO}
+- type: DataRowPanel
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: 'theme:Black',
+    auto_display_data: true, visible: true, item: null, font_size: null, font: '',
+    spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
+    bold: false, underline: false}
+  name: data_row_panel_save_details
+  layout_properties: {column: null}
+  components:
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_edit_quantity
+    layout_properties: {column: RAVTZH}
+  - type: DatePicker
+    properties: {}
+    name: date_picker_edit_date
+    layout_properties: {column: VUNPBK}
+  - type: DropDown
+    properties: {}
+    name: drop_down_edit_product
+    layout_properties: {column: EEUCME}
+  - type: Button
+    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: 'fa:save'}
+    name: button_saveDetails
+    layout_properties: {column: ENYQBO}
 is_package: true

@@ -30,7 +30,7 @@ class RowTemplate1(RowTemplate1Template):
     elif retailprice is None:
       alert("Please enter edit retail price to continue")
     elif product and distributorprice and retailprice:
-      anvil.server.call_s('UpdateProducts', self.item, product.lower(), int(distributorprice), int(retailprice))
+      anvil.server.call_s('UpdateProducts', self.item, product.capitalize(), int(distributorprice), int(retailprice))
       alert("Product updated successfully")
       self.data_row_panel_save_details.visible = False
       self.button_edit.visible = True
