@@ -12,14 +12,11 @@ class ProductDetails(ProductDetailsTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.repeating_panel_1.items = anvil.server.call_s('fetchProducts')
+    self.repeating_panel_1.items = anvil.server.call('fetchProducts')
     self.refresh()
     
   def refresh(self, **event_args):
     self.set_event_handler("x-refresh", self.refresh)
-    
-  def button_close_click(self, **event_args):
-   open_form('Main')
 
   def button_save_click(self, **event_args):
     product = self.text_box_product_name.text
@@ -36,11 +33,13 @@ class ProductDetails(ProductDetailsTemplate):
         alert(f'{self.text_box_product_name.text} exists in the system. Please add another product.')
         self.text_box_product_name.text = None
     elif product and distributorprice and retailprice:
-      anvil.server.call_s('addProducts', product.capitalize(), distributorprice, retailprice)
+      anvil.server.call('addProducts', product.capitalize(), distributorprice, retailprice)
       alert('Product Details Added Successfully')
            
       #reopen form to sort and refresh product details repeating panel
       open_form('ProductDetails')
 
+  def button_close_click(self, **event_args):
+   open_form('Main')
       
     

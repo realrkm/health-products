@@ -12,8 +12,8 @@ class PurchaseProduct(PurchaseProductTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.drop_down_product.items = [(row['Product'], row) for row in anvil.server.call_s('selectpurchasedproducts')]
-    self.repeating_panel_1.items = anvil.server.call_s('fetchPurchase')
+    self.drop_down_product.items = [(row['Product'], row) for row in anvil.server.call('selectpurchasedproducts')]
+    self.repeating_panel_1.items = anvil.server.call('fetchPurchase')
     
     self.refresh()
     
@@ -47,7 +47,7 @@ class PurchaseProduct(PurchaseProductTemplate):
     elif quantity is None:
       alert("Please enter purchased quantity")
     elif purchasedate and product and quantity:
-      anvil.server.call_s('addPurchase', purchasedate, product,quantity, total)
+      anvil.server.call('addPurchase', purchasedate, product,quantity, total)
       alert("Purchase Details Added Successfully")
       
       #Reopen form to sort and refresh purchase items
