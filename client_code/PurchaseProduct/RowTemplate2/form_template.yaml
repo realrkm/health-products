@@ -38,4 +38,28 @@ components:
       underline: false, icon: 'fa:save'}
     name: button_saveDetails
     layout_properties: {column: ENYQBO}
+- type: Label
+  properties: {}
+  name: lblDate
+  layout_properties: {column: VUNPBK}
+  data_bindings:
+  - {property: text, code: 'self.item[''Date'']'}
+- type: Label
+  properties: {}
+  name: lblProduct
+  layout_properties: {column: EEUCME}
+  data_bindings:
+  - {property: text, code: 'self.item[''Product'']'}
+- type: Label
+  properties: {}
+  name: lblQuantity
+  layout_properties: {column: RAVTZH}
+  data_bindings:
+  - {property: text, code: 'self.item[''Quantity'']'}
+- type: Label
+  properties: {}
+  name: lblTotal
+  layout_properties: {column: EAMDCP}
+  data_bindings:
+  - {property: text, code: 'self.item[''Total'']'}
 is_package: true
