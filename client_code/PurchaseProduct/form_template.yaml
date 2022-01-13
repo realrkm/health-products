@@ -74,7 +74,7 @@ components:
       name: drop_down_product
       layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
       data_bindings: []
-      event_bindings: {}
+      event_bindings: {change: drop_down_product_change}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Quantity Bought *, font_size: 16, font: '', spacing_above: small,
@@ -91,6 +91,7 @@ components:
         italic: false, background: 'theme:White', bold: false, underline: false}
       name: text_box_quantity_bought
       layout_properties: {column: RAVTZH, grid_position: 'XUUQIB,NNSODT'}
+      event_bindings: {change: text_box_quantity_bought_change}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Total, font_size: 16, font: '', spacing_above: small,
