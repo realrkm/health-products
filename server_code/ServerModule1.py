@@ -42,6 +42,18 @@ def updatePurchase(purchaserow, date, product, quantity, total):
   purchaserow.update(Date=date, Product=product, Quantity=quantity, Total=total,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
 @anvil.server.callable
-def BoughtProducts(): #list of purchased items without duplication
-  pass
+def boughtProducts(): #list of purchased items without duplication
+  bought_products = []
+  for items in fetchPurchase():
+    bought_products.append(items['Product']['Product'])
   
+  #print("The bought products are ", bought_products)
+  
+  #Remove duplicates from list item
+  bought_products = list(dict.fromkeys(bought_products))
+  
+  #print("Duplicates removed", bought_products)
+  
+  #Fetch purchased products from tbl_productdetails
+  for values in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user(),Product=q.all_of(*bought_products)):
+    print("Tha values are /n", values)

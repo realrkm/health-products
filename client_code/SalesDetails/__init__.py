@@ -12,7 +12,14 @@ class SalesDetails(SalesDetailsTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.drop_down_product.items= anvil.server.call('BoughtProducts')
+    self.drop_down_product.items= [(row['Product'], row) for row in anvil.server.call('boughtProducts')]
+    for values in anvil.server.call('boughtProducts'):
+      print("The product items are /n", values)
+      
+    self.refresh()
+    
+  def refresh(self, **event_args):
+    self.set_event_handler("x-refresh", self.refresh)
 
   def button_close_click(self, **event_args):
     open_form('Main')
