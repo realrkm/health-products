@@ -47,12 +47,13 @@ def boughtProducts(): #list of purchased items without duplication
   for items in fetchPurchase():
     bought_products.append(items['Product']['Product'])
   
-  #print("The bought products are ", bought_products)
+  print("The bought products are ", bought_products)
   
   #Remove duplicates from list item
   bought_products = list(dict.fromkeys(bought_products))
+  bought_products = bought_products.sort()
   
-  #print("Duplicates removed", bought_products)
+  print("Duplicates removed", bought_products)
   
   #Fetch purchased products from tbl_productdetails
   for values in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user(),Product=q.all_of(*bought_products)):
