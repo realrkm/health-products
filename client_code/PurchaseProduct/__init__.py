@@ -16,3 +16,8 @@ class PurchaseProduct(PurchaseProductTemplate):
 
   def button_close_click(self, **event_args):
     open_form('Main')
+
+  def button_save_click(self, **event_args):
+    purchasedate = self.date_picker_purchase.date
+    product = self.drop_down_product.selected_value
+    

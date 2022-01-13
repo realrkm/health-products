@@ -113,6 +113,7 @@ components:
         background: '', bold: false, underline: false, icon: 'fa:plus'}
       name: button_save
       layout_properties: {column: ENYQBO, grid_position: 'UEAXYG,WIWVTZ'}
+      event_bindings: {click: button_save_click}
     - type: Spacer
       properties: {height: 16}
       name: spacer_1_copy
