@@ -24,27 +24,31 @@ class RowTemplate2(RowTemplate2Template):
     
     self.lblTotal.text = self.item['Total']
     self.lblTotal2.text = self.item['Total']
+  
+    self.refresh()
+    
+  def refresh(self, **event_args):
+    self.set_event_handler("x-refresh", self.refresh)
     
   def btnEdit_click(self, **event_args):
     self.btnEdit.visible = False
     self.data_row_panel_saveDetails.visible = True
   
-  def drop_down_product_change(self, **event_args):
+  def updateTotal(self, **events_args):
     row =  self.drop_down_product.selected_value
+    if self.drop_down_product.selected_value and self.text_box_quantity.text:
+      self.lblTotal2.text = row['DistributorPrice'] * self.text_box_quantity.text
+    else:
+      self.lblTotal2.text = None
     
-    if self.drop_down_product.selected_value and self.text_box_quantity.text:
-      self.lblTotal2.text = row['DistributorPrice'] * self.text_box_quantity.text
-    else:
-      self.lblTotal2.text = None
-      
+  def drop_down_product_change(self, **event_args):
+    self.refresh()
+    self.updateTotal()
+    
   def text_box_quantity_change(self, **event_args):
-    row =  self.drop_down_product.selected_value
-    if self.drop_down_product.selected_value and self.text_box_quantity.text:
-      self.lblTotal2.text = row['DistributorPrice'] * self.text_box_quantity.text
-    else:
-      self.lblTotal2.text = None
-      
-      
+    self.refresh()
+    self.updateTotal()
+        
   def btnSave_click(self, **event_args):
     purchasedate = self.date_picker_1.date
     product = self.drop_down_product.selected_value
