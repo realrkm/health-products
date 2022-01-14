@@ -21,20 +21,19 @@ class PurchaseProduct(PurchaseProductTemplate):
   def refresh(self, **event_args):
     self.set_event_handler("x-refresh", self.refresh)
   
+  def updateTotal(self, **event_args):
+    row =  self.drop_down_product.selected_value
+    if self.drop_down_product.selected_value and self.text_box_quantity_bought.text:
+      self.text_box_total.text = row['DistributorPrice'] * self.text_box_quantity_bought.text
+    else:
+      self.text_box_total.text = None
+  
   def drop_down_product_change(self, **event_args):
-    row =  self.drop_down_product.selected_value
-    if self.drop_down_product.selected_value and self.text_box_quantity_bought.text:
-      self.text_box_total.text = row['DistributorPrice'] * self.text_box_quantity_bought.text
-    else:
-      self.text_box_total.text = None
-      
+    self.updateTotal()
+    
   def text_box_quantity_bought_change(self, **event_args):
-    row =  self.drop_down_product.selected_value
-    if self.drop_down_product.selected_value and self.text_box_quantity_bought.text:
-      self.text_box_total.text = row['DistributorPrice'] * self.text_box_quantity_bought.text
-    else:
-      self.text_box_total.text = None
-
+    self.updateTotal()
+    
   def button_save_click(self, **event_args):
     purchasedate = self.date_picker_purchase.date
     product = self.drop_down_product.selected_value
@@ -45,6 +44,7 @@ class PurchaseProduct(PurchaseProductTemplate):
       alert("Please enter purchase date to continue")
     elif purchasedate > datetime.date.today():
       alert("Sorry, future date not allowed")
+      self.date_picker_purchase.date = None
     elif product is None:
       alert("Please select purchased product to continue")
     elif quantity is None:

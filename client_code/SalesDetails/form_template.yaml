@@ -38,7 +38,7 @@ components:
       layout_properties: {grid_position: 'LLSQLT,WBSVFG'}
     - type: DatePicker
       properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
-        placeholder: Select Purchase Date, border: solid, enabled: true, foreground: 'theme:Black',
+        placeholder: Select Sale Date, border: solid, enabled: true, foreground: 'theme:Black',
         visible: true, font_size: 16, font: '', spacing_above: small, spacing_below: small,
         italic: false, date: '', min_date: '', background: 'theme:White', bold: false,
         underline: false, format: '%d-%m-%y'}
@@ -75,6 +75,7 @@ components:
         include_placeholder: true
       name: drop_down_product
       layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
+      event_bindings: {change: drop_down_product_change}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Quantity Sold *, font_size: 16, font: '', spacing_above: small,
@@ -91,6 +92,7 @@ components:
         italic: false, background: 'theme:White', bold: false, underline: false}
       name: text_box_quantity_sold
       layout_properties: {column: RAVTZH, grid_position: 'XUUQIB,NNSODT'}
+      event_bindings: {change: text_box_quantity_sold_change}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Amount Paid *, font_size: 16, font: '', spacing_above: small,
@@ -105,8 +107,9 @@ components:
         border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
         font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
         italic: false, background: 'theme:White', bold: false, underline: false}
-      name: text_box_total
+      name: text_box_amount_paid
       layout_properties: {column: EAMDCP, grid_position: 'KFISEE,SGFSTJ'}
+      event_bindings: {change: text_box_amount_paid_change}
     - type: Label
       properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
         visible: true, text: Customer, font_size: 16, font: '', spacing_above: small,
@@ -150,6 +153,7 @@ components:
         background: '', bold: false, underline: false, icon: 'fa:plus'}
       name: button_save
       layout_properties: {column: ENYQBO, grid_position: 'UEAXYG,WIWVTZ'}
+      event_bindings: {click: button_save_click}
     - type: Spacer
       properties: {height: 16}
       name: spacer_1_copy
