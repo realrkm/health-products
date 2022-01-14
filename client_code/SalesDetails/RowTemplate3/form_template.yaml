@@ -7,6 +7,7 @@ components:
     underline: false, icon: 'fa:pencil'}
   name: button_edit
   layout_properties: {column: CVZWAF}
+  event_bindings: {click: button_edit_click}
 - type: Label
   properties: {}
   name: lblProduct
@@ -14,7 +15,10 @@ components:
   data_bindings:
   - {property: text, code: 'self.item[''Product''][''Product'']'}
 - type: DataRowPanel
-  properties: {}
+  properties: {role: null, align: left, tooltip: '', border: solid, foreground: 'theme:Black',
+    auto_display_data: true, visible: false, item: null, font_size: null, font: '',
+    spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
+    bold: false, underline: false}
   name: data_row_panel_1
   layout_properties: {column: null}
   components:
@@ -26,20 +30,24 @@ components:
     - {property: date, code: 'self.item[''Date'']', writeback: false}
   - type: DropDown
     properties: {}
-    name: drop_down_1
+    name: drop_down_product
     layout_properties: {column: VBCRVI}
+    data_bindings: []
+    event_bindings: {change: drop_down_product_change}
   - type: TextBox
     properties: {}
     name: text_box_quantity
     layout_properties: {column: OFSLSY}
     data_bindings:
     - {property: text, code: 'self.item[''Quantity'']', writeback: false}
+    event_bindings: {change: text_box_quantity_change}
   - type: TextBox
     properties: {}
     name: text_box_amount_paid
     layout_properties: {column: YPBITC}
     data_bindings:
     - {property: text, code: 'self.item[''AmountPaid'']', writeback: false}
+    event_bindings: {change: text_box_amount_paid_change}
   - type: TextBox
     properties: {}
     name: text_box_customer
@@ -59,4 +67,5 @@ components:
       underline: false, icon: 'fa:pencil'}
     name: button_save
     layout_properties: {column: CVZWAF}
+    event_bindings: {click: button_save_click}
 is_package: true

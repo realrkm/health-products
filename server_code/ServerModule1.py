@@ -65,3 +65,9 @@ def addSales(date,product,quantity,amountpaid,customer, balance):
 @anvil.server.callable
 def fetchSales():
   return app_tables.tbl_sales.search(tables.order_by("Date",ascending=False),tables.order_by("Product", ascending=True),User=anvil.users.get_user())
+
+@anvil.server.callable
+def updateSales(salesrow,saledate,product,quantity,amountpaid,customer,balance):
+  salesrow.update(Date=saledate, Product=product, Quantity=quantity, AmountPaid=amountpaid, Customer=customer, Balance=balance, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
+  
+  
