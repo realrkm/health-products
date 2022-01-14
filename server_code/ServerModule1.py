@@ -70,4 +70,20 @@ def fetchSales():
 def updateSales(salesrow,saledate,product,quantity,amountpaid,customer,balance):
   salesrow.update(Date=saledate, Product=product, Quantity=quantity, AmountPaid=amountpaid, Customer=customer, Balance=balance, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
+@anvil.server.callable
+def productsReport():
+  sold_products = []
+  for items in fetchSales():
+    sold_products.append(items['Product']['Product'])
+  
+  sold_products.sort()
+  #print("The sold products are ", sold_products)
+  
+  #Remove duplicates from list item
+  sold_products = list(dict.fromkeys(sold_products))
+  
+  #print("Duplicates removed", sold_products)
+  
+  #Fetch sold products from tbl_productdetails
+  return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*sold_products),User=anvil.users.get_user())
   
