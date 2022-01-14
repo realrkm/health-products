@@ -61,3 +61,7 @@ def boughtProducts(): #list of purchased items without duplication
 @anvil.server.callable
 def addSales(date,product,quantity,amountpaid,customer, balance):
   app_tables.tbl_sales.add_row(Date=date,Product=product,Quantity=quantity,AmountPaid=amountpaid,Customer=customer,Balance=balance,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
+
+@anvil.server.callable
+def fetchSales():
+  return app_tables.tbl_sales.search(tables.order_by("Date",ascending=False),tables.order_by("Product", ascending=True),User=anvil.users.get_user())

@@ -5,13 +5,58 @@ components:
     foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:pencil'}
-  name: button_1
+  name: button_edit
   layout_properties: {column: CVZWAF}
-- type: Button
-  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '#228B22',
-    bold: false, underline: false, icon: 'fa:balance-scale'}
-  name: button_clear
-  layout_properties: {column: IJMJEJ}
+- type: Label
+  properties: {}
+  name: lblProduct
+  layout_properties: {column: VBCRVI}
+  data_bindings:
+  - {property: text, code: 'self.item[''Product''][''Product'']'}
+- type: DataRowPanel
+  properties: {}
+  name: data_row_panel_1
+  layout_properties: {column: null}
+  components:
+  - type: DatePicker
+    properties: {}
+    name: date_picker_1
+    layout_properties: {column: BIQTPZ}
+    data_bindings:
+    - {property: date, code: 'self.item[''Date'']', writeback: false}
+  - type: DropDown
+    properties: {}
+    name: drop_down_1
+    layout_properties: {column: VBCRVI}
+  - type: TextBox
+    properties: {}
+    name: text_box_quantity
+    layout_properties: {column: OFSLSY}
+    data_bindings:
+    - {property: text, code: 'self.item[''Quantity'']', writeback: false}
+  - type: TextBox
+    properties: {}
+    name: text_box_amount_paid
+    layout_properties: {column: YPBITC}
+    data_bindings:
+    - {property: text, code: 'self.item[''AmountPaid'']', writeback: false}
+  - type: TextBox
+    properties: {}
+    name: text_box_customer
+    layout_properties: {column: KXITFD}
+    data_bindings:
+    - {property: text, code: 'self.item[''Customer'']', writeback: false}
+  - type: Label
+    properties: {}
+    name: lblBalance
+    layout_properties: {column: KNIOLU}
+    data_bindings:
+    - {property: text, code: 'self.item[''Balance'']'}
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: 'fa:pencil'}
+    name: button_save
+    layout_properties: {column: CVZWAF}
 is_package: true
