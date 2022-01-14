@@ -31,6 +31,7 @@ class RowTemplate2(RowTemplate2Template):
   
   def drop_down_product_change(self, **event_args):
     row =  self.drop_down_product.selected_value
+    
     if self.drop_down_product.selected_value and self.text_box_quantity.text:
       self.lblTotal2.text = row['DistributorPrice'] * self.text_box_quantity.text
     else:
