@@ -16,12 +16,10 @@ class RowTemplate3(RowTemplate3Template):
     
   def updateBalance(self, **event_args):
     row =  self.drop_down_product.selected_value
-      
-    if self.drop_down_product.selected_value and self.text_box_quantity.text:
-      if self.text_box_amount_paid.text is None:
+    if self.drop_down_product.selected_value and self.text_box_quantity.text and self.text_box_amount_paid.text >= 0:
+      self.lblBalance.text = (row['RetailPrice'] * self.text_box_quantity.text) - self.text_box_amount_paid.text
+    elif self.drop_down_product.selected_value and self.text_box_quantity.text and self.text_box_amount_paid.text is None:
         self.lblBalance.text = row['RetailPrice'] * self.text_box_quantity.text
-      elif self.text_box_amount_paid.text:
-        self.lblBalance.text = (row['RetailPrice'] * self.text_box_quantity.text) - self.text_box_amount_paid.text
     else:
       self.lblBalance.text = None
   
