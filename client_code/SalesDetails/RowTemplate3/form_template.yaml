@@ -32,17 +32,24 @@ components:
     properties: {}
     name: drop_down_product
     layout_properties: {column: VBCRVI}
-    data_bindings: []
+    data_bindings:
+    - {property: selected_value, code: 'self.item[''Product'']', writeback: false}
     event_bindings: {change: drop_down_product_change}
   - type: TextBox
-    properties: {}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
     name: text_box_quantity
     layout_properties: {column: OFSLSY}
     data_bindings:
     - {property: text, code: 'self.item[''Quantity'']', writeback: false}
     event_bindings: {change: text_box_quantity_change}
   - type: TextBox
-    properties: {}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
     name: text_box_amount_paid
     layout_properties: {column: YPBITC}
     data_bindings:

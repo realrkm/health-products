@@ -16,6 +16,9 @@ class RowTemplate3(RowTemplate3Template):
     
   def updateBalance(self, **event_args):
     row =  self.drop_down_product.selected_value
+    for v in row:
+      alert('The items in row are ', v)
+      
     if self.drop_down_product.selected_value and self.text_box_quantity.text:
       if self.text_box_amount_paid.text is None:
         self.lblBalance.text = row['RetailPrice'] * self.text_box_quantity.text
@@ -26,6 +29,7 @@ class RowTemplate3(RowTemplate3Template):
   
   def drop_down_product_change(self, **event_args):
     self.updateBalance()
+    
     
   def text_box_quantity_change(self, **event_args):
     self.updateBalance()
