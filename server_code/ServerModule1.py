@@ -55,6 +55,12 @@ def removeDuplicatesOnBoughtProducts():
   #print("Duplicates removed", bought_products)
   return bought_products
 
+def removeDuplicatesOnSoldProducts():
+  sold_products = []
+  
+  for items in fetchSales():
+    sold_products.append(items['Product']['Product'])
+  
 @anvil.server.callable
 def boughtProducts(): #list of purchased items without duplication  
   result = removeDuplicatesOnBoughtProducts()

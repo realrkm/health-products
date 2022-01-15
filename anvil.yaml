@@ -139,6 +139,21 @@ db_schema:
     - name: Quantity
       admin_ui: {width: 200}
       type: number
+    - name: SellingPrice
+      admin_ui: {width: 200}
+      type: number
+    - name: RetailPrice
+      admin_ui: {width: 200}
+      type: number
+    - name: SaleVariance
+      admin_ui: {width: 200}
+      type: number
+    - name: DistributorPrice
+      admin_ui: {width: 200}
+      type: number
+    - name: Margin
+      admin_ui: {width: 200}
+      type: number
 startup: {type: form, module: Main}
 name: My Suma Products
 startup_form: null
