@@ -125,6 +125,20 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
+  tbl_salesreport:
+    title: SalesReport
+    client: none
+    server: full
+    columns:
+    - name: Date
+      admin_ui: {width: 200}
+      type: date
+    - name: Product
+      admin_ui: {width: 200}
+      type: string
+    - name: Quantity
+      admin_ui: {width: 200}
+      type: number
 startup: {type: form, module: Main}
 name: My Suma Products
 startup_form: null
