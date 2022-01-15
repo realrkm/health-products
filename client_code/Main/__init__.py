@@ -35,7 +35,7 @@ class Main(MainTemplate):
 
     
   def button_reports_click(self, **event_args):
-    open_form('Reports')
+    open_form('ProductsReport')
 
   def button_logout_click(self, **event_args):  
     anvil.users.logout()

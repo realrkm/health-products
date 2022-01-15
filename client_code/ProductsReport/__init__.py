@@ -14,4 +14,6 @@ class ProductsReport(ProductsReportTemplate):
     # Any code you write here will run when the form opens.
     self.repeating_panel_1.items = anvil.server.call('productsReport')
 
+  def button_close_click(self, **event_args):
+    open_form('Main')
   

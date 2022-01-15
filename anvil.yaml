@@ -121,39 +121,13 @@ db_schema:
     - name: TotalSales
       admin_ui: {width: 200}
       type: number
+    - name: TotalMargin
+      admin_ui: {width: 200}
+      type: number
     - name: User
       admin_ui: {width: 200}
       type: link_single
       target: users
-  tbl_salesreport:
-    title: SalesReport
-    client: none
-    server: full
-    columns:
-    - name: Date
-      admin_ui: {width: 200}
-      type: date
-    - name: Product
-      admin_ui: {width: 200}
-      type: string
-    - name: Quantity
-      admin_ui: {width: 200}
-      type: number
-    - name: SellingPrice
-      admin_ui: {width: 200}
-      type: number
-    - name: RetailPrice
-      admin_ui: {width: 200}
-      type: number
-    - name: SaleVariance
-      admin_ui: {width: 200}
-      type: number
-    - name: DistributorPrice
-      admin_ui: {width: 200}
-      type: number
-    - name: Margin
-      admin_ui: {width: 200}
-      type: number
 startup: {type: form, module: Main}
 name: My Suma Products
 startup_form: null

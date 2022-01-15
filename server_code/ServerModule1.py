@@ -86,6 +86,7 @@ def productsReport():
   total_units_bought = 0
   total_units_sold = 0
   total_sales_amount = 0
+  total_margin = 0
   
   for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
     
@@ -99,38 +100,17 @@ def productsReport():
         total_units_sold = 0
     
     for sale in app_tables.tbl_sales.search(Product=products):
-      total_sales_amount = total_sales_amount + sale['AmountPaid']
+      if sale['AmountPaid']:
+        total_sales_amount = total_sales_amount + sale['AmountPaid']
+        total_margin = sale['AmountPaid'] - products['DistributorPrice']
+      else:
+        total_sales_amount = 0
+        total_margin = 
       
-    app_tables.tbl_productreport.add_row(Product=products['Product'], StockBalance=total_units_bought - total_units_sold, TotalUnitsSold=total_units_sold, TotalSales=total_sales_amount, User=anvil.users.get_user())
+    app_tables.tbl_productreport.add_row(Product=products['Product'], StockBalance=total_units_bought - total_units_sold, TotalUnitsSold=total_units_sold, TotalSales=total_sales_amount, TotalMargin=total_margin, User=anvil.users.get_user())
     
     total_units_bought = 0
     total_units_sold = 0
-    stock_balance = 0
     total_sales_amount = 0
   
   return app_tables.tbl_productreport.search(User=anvil.users.get_user())
-
-def removeDuplicatesOnSoldProducts():
-  sold_products = []
-  
-  for items in fetchSales():
-    sold_products.append(items['Product']['Product'])
-  
-  sold_products.sort()
-  #print("The sold products are ", sold_products)
-  
-  #Remove duplicates from list item
-  sold_products = list(dict.fromkeys(sold_products))
-  
-  #print("Duplicates removed", sold_products)
-  return sold_products
-
-@anvil.server.callable
-def salesReport():
-  
-  #Delete old product report details
-  for specificRows in app_tables.tbl_salesreport.search(User=anvil.users.get_user()):
-    specificRows.delete()
-  
-  
-  
