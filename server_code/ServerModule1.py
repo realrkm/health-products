@@ -45,7 +45,7 @@ def removeDuplicatesOnBoughtProducts():
   bought_products = []
   for items in fetchPurchase():
     bought_products.append(items['Product']['Product'])
-  
+
   bought_products.sort()
   #print("The bought products are ", bought_products)
   
@@ -55,12 +55,6 @@ def removeDuplicatesOnBoughtProducts():
   #print("Duplicates removed", bought_products)
   return bought_products
 
-def removeDuplicatesOnSoldProducts():
-  sold_products = []
-  
-  for items in fetchSales():
-    sold_products.append(items['Product']['Product'])
-  
 @anvil.server.callable
 def boughtProducts(): #list of purchased items without duplication  
   result = removeDuplicatesOnBoughtProducts()
@@ -115,3 +109,28 @@ def productsReport():
     total_sales_amount = 0
   
   return app_tables.tbl_productreport.search(User=anvil.users.get_user())
+
+def removeDuplicatesOnSoldProducts():
+  sold_products = []
+  
+  for items in fetchSales():
+    sold_products.append(items['Product']['Product'])
+  
+  sold_products.sort()
+  #print("The sold products are ", sold_products)
+  
+  #Remove duplicates from list item
+  sold_products = list(dict.fromkeys(sold_products))
+  
+  #print("Duplicates removed", sold_products)
+  return sold_products
+
+@anvil.server.callable
+def salesReport():
+  
+  #Delete old product report details
+  for specificRows in app_tables.tbl_salesreport.search(User=anvil.users.get_user()):
+    specificRows.delete()
+  
+  
+  
