@@ -11,13 +11,13 @@ components:
     properties:
       role: null
       columns:
-      - {id: HZPQPE, title: Product, data_key: product, $$hashKey: 'object:2114',
+      - {id: HZPQPE, title: Product, data_key: Product, $$hashKey: 'object:2114',
         expand: true}
-      - {id: MPPONZ, title: Stock Balance, data_key: stockBalance, $$hashKey: 'object:2115',
+      - {id: MPPONZ, title: Stock Balance, data_key: StockBalance, $$hashKey: 'object:2115',
         expand: true}
-      - {id: HPHYSW, title: Total Units Sold, data_key: totalUnitsSold, $$hashKey: 'object:2116',
+      - {id: HPHYSW, title: Total Units Sold, data_key: TotalUnitsSold, $$hashKey: 'object:2116',
         expand: true}
-      - {id: EUIZIU, title: Total Sales, data_key: totalSales, $$hashKey: 'object:41389',
+      - {id: EUIZIU, title: Total Sales, data_key: TotalSales, $$hashKey: 'object:41389',
         expand: true}
       auto_header: true
       tooltip: ''

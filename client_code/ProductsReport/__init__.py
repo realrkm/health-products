@@ -12,6 +12,6 @@ class ProductsReport(ProductsReportTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    anvil.server.call('productsReport')
+    self.repeating_panel_1.items = anvil.server.call('productsReport')
 
   

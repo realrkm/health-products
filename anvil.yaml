@@ -104,6 +104,27 @@ db_schema:
     - name: DateCreated
       admin_ui: {width: 200}
       type: string
+  tbl_productreport:
+    title: ProductReport
+    client: none
+    server: full
+    columns:
+    - name: Product
+      admin_ui: {width: 200}
+      type: string
+    - name: StockBalance
+      admin_ui: {width: 200}
+      type: number
+    - name: TotalUnitsSold
+      admin_ui: {width: 200}
+      type: number
+    - name: TotalSales
+      admin_ui: {width: 200}
+      type: number
+    - name: User
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
 startup: {type: form, module: Main}
 name: My Suma Products
 startup_form: null

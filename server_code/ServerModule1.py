@@ -10,7 +10,7 @@ import anvil.tz
 @anvil.server.callable
 def fetchProducts():
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
-
+  
 @anvil.server.callable
 def addProducts(product, distributorprice,retailprice):
   app_tables.tbl_productdetails.add_row(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
@@ -75,41 +75,37 @@ def updateSales(salesrow,saledate,product,quantity,amountpaid,customer,balance):
   
 @anvil.server.callable
 def productsReport():
+  
+  #Delete old product report details
+  for specificRows in app_tables.tbl_productreport.search(User=anvil.users.get_user()):
+    specificRows.delete()
+  
+  #Get product names
   itemsBought = removeDuplicatesOnBoughtProducts()
   
-  #Get total units bought
-  # ************************ START ************************
   total_units_bought = 0
+  total_units_sold = 0
+  total_sales_amount = 0
+  
   for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
+    
     for unitsBought in app_tables.tbl_productpurchase.search(Product=products):
       total_units_bought = total_units_bought + unitsBought['Quantity']
-    print('Units bought for ',products['Product'], ' is ', total_units_bought)
-    total_units_sold = 0
-  # ************************  END  ***********************
-  
-  #Get total units sold per product
-  # ************************ START ************************
-  total_units_sold = 0
-  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
+    
     for unitsSold in app_tables.tbl_sales.search(Product=products):
-      total_units_sold = total_units_sold + unitsSold['Quantity']
-    print('Units sold for ',products['Product'], ' is ', total_units_sold)
-    total_units_sold = 0
-  # ************************  END  ***********************
-  
-  # Get product balance sales
-  # ************************ START ***********************
-  
-  # ************************  END  ***********************
-  
-  #Get total sales per product
-  # ************************ START ************************
-  total_sales_amount = 0
-  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
+      if unitsSold['Quantity']: #If product was bought and sold
+        total_units_sold = total_units_sold + unitsSold['Quantity']
+      else:
+        total_units_sold = 0
+    
     for sale in app_tables.tbl_sales.search(Product=products):
       total_sales_amount = total_sales_amount + sale['AmountPaid']
-    print('Sales made for ',products['Product'], ' is ', total_sales_amount)
+      
+    app_tables.tbl_productreport.add_row(Product=products['Product'], StockBalance=total_units_bought - total_units_sold, TotalUnitsSold=total_units_sold, TotalSales=total_sales_amount, User=anvil.users.get_user())
+    
+    total_units_bought = 0
+    total_units_sold = 0
+    stock_balance = 0
     total_sales_amount = 0
-  # ************************  END  ***********************
   
-  
+  return app_tables.tbl_productreport.search(User=anvil.users.get_user())
