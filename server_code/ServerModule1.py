@@ -41,8 +41,7 @@ def fetchPurchase():
 def updatePurchase(purchaserow, date, product, quantity, total):
   purchaserow.update(Date=date, Product=product, Quantity=quantity, Total=total,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
-@anvil.server.callable
-def boughtProducts(): #list of purchased items without duplication
+def removeDuplicatesOnBoughtProducts():
   bought_products = []
   for items in fetchPurchase():
     bought_products.append(items['Product']['Product'])
@@ -54,9 +53,14 @@ def boughtProducts(): #list of purchased items without duplication
   bought_products = list(dict.fromkeys(bought_products))
   
   #print("Duplicates removed", bought_products)
-  
+  return bought_products
+
+
+@anvil.server.callable
+def boughtProducts(): #list of purchased items without duplication  
+  result = removeDuplicatesOnBoughtProducts()
   #Fetch purchased products from tbl_productdetails
-  return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*bought_products),User=anvil.users.get_user())
+  return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*result),User=anvil.users.get_user())
       
 @anvil.server.callable
 def addSales(date,product,quantity,amountpaid,customer, balance):
