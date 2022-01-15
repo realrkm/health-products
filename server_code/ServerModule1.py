@@ -55,7 +55,6 @@ def removeDuplicatesOnBoughtProducts():
   #print("Duplicates removed", bought_products)
   return bought_products
 
-
 @anvil.server.callable
 def boughtProducts(): #list of purchased items without duplication  
   result = removeDuplicatesOnBoughtProducts()
@@ -76,31 +75,41 @@ def updateSales(salesrow,saledate,product,quantity,amountpaid,customer,balance):
   
 @anvil.server.callable
 def productsReport():
-  sold_products = []
+  itemsBought = removeDuplicatesOnBoughtProducts()
   
-  for items in fetchSales():
-    sold_products.append(items['Product']['Product'])
+  #Get total units bought
+  # ************************ START ************************
+  total_units_bought = 0
+  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
+    for unitsBought in app_tables.tbl_productpurchase.search(Product=products):
+      total_units_bought = total_units_bought + unitsBought['Quantity']
+    print('Units bought for ',products['Product'], ' is ', total_units_bought)
+    total_units_sold = 0
+  # ************************  END  ***********************
   
-  sold_products.sort()
-  print("The sold products are ", sold_products)
-  
-  #Remove duplicates from list item
-  sold_products = list(dict.fromkeys(sold_products))
-  
-  print("Duplicates removed", sold_products)
-  
-  #Get total units per product
-  total_units = 0
-  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*sold_products),User=anvil.users.get_user()):
+  #Get total units sold per product
+  # ************************ START ************************
+  total_units_sold = 0
+  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
     for unitsSold in app_tables.tbl_sales.search(Product=products):
-      total_units = total_units + unitsSold['Quantity']
-    print('Units sold for ',products['Product'], ' is ', total_units)
-    total_units = 0
-    
+      total_units_sold = total_units_sold + unitsSold['Quantity']
+    print('Units sold for ',products['Product'], ' is ', total_units_sold)
+    total_units_sold = 0
+  # ************************  END  ***********************
+  
+  # Get product balance sales
+  # ************************ START ***********************
+  
+  # ************************  END  ***********************
+  
   #Get total sales per product
-  total_sales = 0
-  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*sold_products),User=anvil.users.get_user()):
+  # ************************ START ************************
+  total_sales_amount = 0
+  for products in app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*itemsBought),User=anvil.users.get_user()):
     for sale in app_tables.tbl_sales.search(Product=products):
-      total_sales = total_sales + sale['AmountPaid']
-    print('Sales made for ',products['Product'], ' is ', total_sales)
-    total_sales = 0
+      total_sales_amount = total_sales_amount + sale['AmountPaid']
+    print('Sales made for ',products['Product'], ' is ', total_sales_amount)
+    total_sales_amount = 0
+  # ************************  END  ***********************
+  
+  
