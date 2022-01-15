@@ -3,11 +3,11 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: Label
-  properties: {role: subheading, align: left, tooltip: '', border: solid, foreground: 'theme:Black',
-    visible: true, text: "*Selling Price = SP   *Retail Price = RP\n*Variance = SP\
-      \ - RP   *Distributor Price = DP   \n*Margin = SP - DP", font_size: 14, font: '',
+  properties: {role: text, align: left, tooltip: '', border: solid, foreground: 'theme:Black',
+    visible: true, text: " Key:\n *Selling Price = SP  *Retail Price = RP \n *Variance\
+      \ = SP - RP   *Distributor Price = DP   *Margin = SP - DP", font_size: 16, font: '',
     spacing_above: small, icon_align: left, spacing_below: small, italic: false, background: 'theme:Secondary
-      500', bold: true, underline: false, icon: ''}
+      500', bold: false, underline: false, icon: ''}
   name: label_meanings
   layout_properties: {grid_position: 'WRKFGQ,WKUYAQ'}
 - type: ColumnPanel
