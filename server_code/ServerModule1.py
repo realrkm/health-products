@@ -105,7 +105,7 @@ def productsReport():
         total_margin = sale['AmountPaid'] - products['DistributorPrice']
       else:
         total_sales_amount = 0
-        total_margin = 
+        total_margin = 0
       
     app_tables.tbl_productreport.add_row(Product=products['Product'], StockBalance=total_units_bought - total_units_sold, TotalUnitsSold=total_units_sold, TotalSales=total_sales_amount, TotalMargin=total_margin, User=anvil.users.get_user())
     
