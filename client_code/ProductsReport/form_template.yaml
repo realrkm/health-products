@@ -18,10 +18,10 @@ components:
       grid_position: WLUIKG,OGKXQC
   - type: Label
     properties: {role: text, align: center, tooltip: '', border: solid, foreground: 'theme:Black',
-      visible: true, text: 'NB: Total Margin = Selling Price - (Distributor Price
-        x Quantity Sold)', font_size: 16, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: 'theme:Secondary 500', bold: false,
-      underline: false, icon: ''}
+      visible: true, text: 'NB: Total Margin = Total Selling Price - (Distributor
+        Price x Total Quantity Sold)', font_size: 16, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: 'theme:Secondary
+        500', bold: false, underline: false, icon: ''}
     name: label_meanings
     layout_properties:
       col_widths: {}

@@ -102,7 +102,7 @@ def productsReport():
     for sale in app_tables.tbl_sales.search(Product=products):
       if sale['AmountPaid']:
         total_sales_amount = total_sales_amount + sale['AmountPaid']
-        total_margin = sale['AmountPaid'] - (products['DistributorPrice'] * sale['Quantity'])
+        total_margin = total_margin + sale['AmountPaid'] - (products['DistributorPrice'] * sale['Quantity'])
       else:
         total_sales_amount = 0
         total_margin = 0
