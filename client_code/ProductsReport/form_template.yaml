@@ -9,7 +9,7 @@ components:
   components:
   - type: Label
     properties: {role: subheading, align: center, tooltip: '', border: '', foreground: 'theme:White',
-      visible: true, text: SUMMARY PRODUCTS REPORT, font_size: null, font: '', spacing_above: small,
+      visible: true, text: PRODUCTS REPORT SUMMARY, font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
       bold: false, underline: false, icon: ''}
     name: label_title

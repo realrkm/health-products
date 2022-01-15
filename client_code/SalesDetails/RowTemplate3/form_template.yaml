@@ -71,7 +71,7 @@ components:
     properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:pencil'}
+      underline: false, icon: 'fa:save'}
     name: button_save
     layout_properties: {column: CVZWAF}
     event_bindings: {click: button_save_click}
