@@ -42,6 +42,6 @@ class Main(MainTemplate):
     self.__init__()
 
   def linkVideoTutorial_click(self, **event_args):
-    self.linkVideoTutorial.url = "https://www.google.com"
+    self.linkVideoTutorial.url = "https://drive.google.com/file/d/1fdKqxDkyeHpmlyjzt2srfYGDTiCwfcND/view"
 
 
