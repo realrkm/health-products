@@ -41,4 +41,7 @@ class Main(MainTemplate):
     anvil.users.logout()
     self.__init__()
 
+  def linkVideoTutorial_click(self, **event_args):
+    self.linkVideoTutorial.url = "https://www.google.com"
+
 
