@@ -44,4 +44,8 @@ class Main(MainTemplate):
   def linkVideoTutorial_click(self, **event_args):
     self.linkVideoTutorial.url = "https://drive.google.com/file/d/1fdKqxDkyeHpmlyjzt2srfYGDTiCwfcND/view"
 
+  def button_1_click(self, **event_args):
+    open_form('Form1')
+
+
 
