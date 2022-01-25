@@ -48,6 +48,6 @@ class Main(MainTemplate):
     
 
   def linkVideoTutorial_click(self, **event_args):
-    self.linkVideoTutorial.url = "https://drive.google.com/file/d/1kM-QvI0HkDy6xfW8DISrAxVh8qdd09gz/view"
+    self.linkVideoTutorial.url = "https://drive.google.com/file/d/1kQLaAcx4Dx_DhcDHY8rbbVQmg-jxC7eq/view"
 
   
