@@ -5,6 +5,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+import anvil.js
 
 
 class Main(MainTemplate):
@@ -13,6 +14,8 @@ class Main(MainTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+    anvil.js.call('hideBanner')
+    
     while anvil.users.get_user() is None:
      anvil.users.login_with_form()
       
@@ -38,10 +41,13 @@ class Main(MainTemplate):
     open_form('ProductsReport')
 
   def button_logout_click(self, **event_args):  
+    open_form('LogoutBackground')
     anvil.users.logout()
     self.__init__()
+    open_form('Main')
+    
 
   def linkVideoTutorial_click(self, **event_args):
-    self.linkVideoTutorial.url = "https://drive.google.com/file/d/1fdKqxDkyeHpmlyjzt2srfYGDTiCwfcND/view"
+    self.linkVideoTutorial.url = "https://drive.google.com/file/d/1kM-QvI0HkDy6xfW8DISrAxVh8qdd09gz/view"
 
   
