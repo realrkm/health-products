@@ -12,9 +12,9 @@ allow_embedding: false
 name: My Suma Products
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
 startup_form: null
-native_deps: {head_html: "<script>\n  function hideBanner(){\n    var childNodes =\
-    \ document.getElementById(\"anvil-header\");\n\tchildNodes.style.display = \"\
-    none\";\n  }\n</script>"}
+native_deps: {head_html: "<script>\n  function hideBanner(){\n    var removeHeader\
+    \ = document.getElementById(\"anvil-header\");\n\tremoveHeader.style.display =\
+    \ \"none\";\n  }\n</script>"}
 db_schema:
   users:
     title: Users
