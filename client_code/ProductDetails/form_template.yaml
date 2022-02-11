@@ -147,7 +147,7 @@ components:
       layout_properties: {}
       data_bindings: []
   - type: Button
-    properties: {role: primary-color, align: full, tooltip: '', border: solid, enabled: true,
+    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: Close, font_size: 16, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: 'fa:times'}
