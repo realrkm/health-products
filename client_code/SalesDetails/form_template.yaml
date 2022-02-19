@@ -38,7 +38,7 @@ components:
       layout_properties: {grid_position: 'LLSQLT,WBSVFG'}
     - type: DatePicker
       properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
-        placeholder: Select Sale Date, border: solid, enabled: true, foreground: 'theme:Black',
+        placeholder: Select Sale Date, border: '', enabled: true, foreground: 'theme:Black',
         visible: true, font_size: 16, font: '', spacing_above: small, spacing_below: small,
         italic: false, date: '', min_date: '', background: 'theme:White', bold: false,
         underline: false, format: '%d-%m-%y'}
@@ -59,7 +59,7 @@ components:
         align: full
         tooltip: ''
         placeholder: Select Product To Be Sold
-        border: solid
+        border: ''
         enabled: true
         foreground: theme:Black
         items: []
