@@ -5,7 +5,7 @@ components:
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
   name: card_1
-  layout_properties: {grid_position: 'ZSYTWR,NEFHQL'}
+  layout_properties: {grid_position: 'ZSYTWR,IAMPHC'}
   components:
   - type: Label
     properties: {role: subheading, align: center, tooltip: '', border: '', foreground: 'theme:White',
