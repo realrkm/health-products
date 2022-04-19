@@ -12,6 +12,7 @@ def fetchProducts():
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
   
 @anvil.server.callable
+@anvil.tables.in_transaction
 def addProducts(product, distributorprice,retailprice):
   app_tables.tbl_productdetails.add_row(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
@@ -22,6 +23,7 @@ def checkduplicateproduct(product):
       return product
 
 @anvil.server.callable
+@anvil.tables.in_transaction
 def updateProducts(productrow, product, distributorprice,retailprice):
   productrow.update(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
@@ -30,6 +32,7 @@ def selectpurchasedproducts():
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
 
 @anvil.server.callable
+@anvil.tables.in_transaction
 def addPurchase(date, product, quantity, total):
   app_tables.tbl_productpurchase.add_row(Date=date, Product=product, Quantity=quantity, Total=total,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
@@ -38,6 +41,7 @@ def fetchPurchase():
   return app_tables.tbl_productpurchase.search(tables.order_by("Date",ascending=False),tables.order_by("Product", ascending=True),User=anvil.users.get_user())
 
 @anvil.server.callable
+@anvil.tables.in_transaction
 def updatePurchase(purchaserow, date, product, quantity, total):
   purchaserow.update(Date=date, Product=product, Quantity=quantity, Total=total,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
@@ -62,6 +66,7 @@ def boughtProducts(): #list of purchased items without duplication
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),Product=q.any_of(*result),User=anvil.users.get_user())
       
 @anvil.server.callable
+@anvil.tables.in_transaction
 def addSales(date,product,quantity,amountpaid,customer, balance):
   app_tables.tbl_sales.add_row(Date=date,Product=product,Quantity=quantity,AmountPaid=amountpaid,Customer=customer,Balance=balance,User=anvil.users.get_user(),DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
 
@@ -70,10 +75,12 @@ def fetchSales():
   return app_tables.tbl_sales.search(tables.order_by("Date",ascending=False),tables.order_by("Product", ascending=True),User=anvil.users.get_user())
 
 @anvil.server.callable
+@anvil.tables.in_transaction
 def updateSales(salesrow,saledate,product,quantity,amountpaid,customer,balance):
   salesrow.update(Date=saledate, Product=product, Quantity=quantity, AmountPaid=amountpaid, Customer=customer, Balance=balance, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
 @anvil.server.callable
+@anvil.tables.in_transaction
 def productsReport():
   
   #Delete old product report details
