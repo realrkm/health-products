@@ -133,11 +133,11 @@ components:
     properties:
       role: null
       columns:
-      - {id: TPJWAH, title: Date, data_key: Date, $$hashKey: 'object:35396'}
-      - {id: UWAPXU, title: Product, data_key: Product, $$hashKey: 'object:35397'}
-      - {id: DIWVJI, title: Quantity, data_key: Quantity, $$hashKey: 'object:35398'}
-      - {id: TXQDZT, title: Total, data_key: Total, $$hashKey: 'object:35488'}
-      - {id: QMAJFX, title: '', data_key: '', $$hashKey: 'object:35490', width: '62'}
+      - {id: TPJWAH, title: Date, data_key: Date}
+      - {id: UWAPXU, title: Product, data_key: Product}
+      - {id: DIWVJI, title: Quantity, data_key: Quantity}
+      - {id: TXQDZT, title: Total, data_key: Total}
+      - {id: QMAJFX, title: '', data_key: '', width: '62'}
       auto_header: true
       tooltip: ''
       border: solid

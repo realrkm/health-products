@@ -117,14 +117,10 @@ components:
     properties:
       role: null
       columns:
-      - {id: YPIYZN, title: Product, data_key: Product, $$hashKey: 'object:1678',
-        expand: true}
-      - {id: GXFLUN, title: Distributor Price, data_key: DistributorPrice, $$hashKey: 'object:1679',
-        expand: true}
-      - {id: ITDMWJ, title: Retail Price, data_key: RetailPrice, $$hashKey: 'object:1680',
-        expand: true}
-      - {id: FGRJCK, title: '', data_key: '', $$hashKey: 'object:1714', width: '62',
-        expand: false}
+      - {id: YPIYZN, title: Product, data_key: Product, expand: true}
+      - {id: GXFLUN, title: Distributor Price, data_key: DistributorPrice, expand: true}
+      - {id: ITDMWJ, title: Retail Price, data_key: RetailPrice, expand: true}
+      - {id: FGRJCK, title: '', data_key: '', width: '62', expand: false}
       auto_header: true
       tooltip: ''
       border: solid

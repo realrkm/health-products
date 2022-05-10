@@ -10,11 +10,14 @@ startup: {type: form, module: Main}
 package_name: My_Suma_Products
 allow_embedding: false
 name: My Suma Products
-runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
+runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox,
+  server_spec: null}
+metadata: {}
 startup_form: null
-native_deps: {head_html: "<script>\n  function hideBanner(){\n    var removeHeader\
-    \ = document.getElementById(\"anvil-header\");\n\tremoveHeader.style.display =\
-    \ \"none\";\n  }\n</script>"}
+native_deps: {head_html: "<script>\n  function replaceBanner(){\n    var els = [].slice.apply(document.getElementsByClassName(\"\
+    anvil-show-banner\"));\n    for (var i = 0; i < els.length; i++) {\n      els[i].className\
+    \ = els[i].className.replace(/ *\\banvil-show-banner\\b/g, \" \");\n    }\n  }\n\
+    </script>"}
 db_schema:
   users:
     title: Users
@@ -143,3 +146,4 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
+renamed: true

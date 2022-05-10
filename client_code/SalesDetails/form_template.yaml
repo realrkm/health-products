@@ -171,17 +171,13 @@ components:
     properties:
       role: null
       columns:
-      - {id: BIQTPZ, title: Date, data_key: Date, $$hashKey: 'object:32297', expand: true}
-      - {id: VBCRVI, title: Product, data_key: Product, $$hashKey: 'object:32298',
-        expand: true}
-      - {id: OFSLSY, title: Quantity, data_key: Quantity, $$hashKey: 'object:32299',
-        expand: true}
-      - {id: YPBITC, title: Amount Paid, data_key: AmountPaid, $$hashKey: 'object:32303',
-        width: '', expand: true}
-      - {id: KXITFD, title: Customer, data_key: Customer, $$hashKey: 'object:33901',
-        expand: true}
-      - {id: KNIOLU, title: Bal, data_key: Balance, $$hashKey: 'object:33903', expand: true}
-      - {id: CVZWAF, title: '', data_key: '', $$hashKey: 'object:64989', width: '62'}
+      - {id: BIQTPZ, title: Date, data_key: Date, expand: true}
+      - {id: VBCRVI, title: Product, data_key: Product, expand: true}
+      - {id: OFSLSY, title: Quantity, data_key: Quantity, expand: true}
+      - {id: YPBITC, title: Amount Paid, data_key: AmountPaid, width: '', expand: true}
+      - {id: KXITFD, title: Customer, data_key: Customer, expand: true}
+      - {id: KNIOLU, title: Bal, data_key: Balance, expand: true}
+      - {id: CVZWAF, title: '', data_key: '', width: '62'}
       auto_header: true
       tooltip: ''
       border: solid
