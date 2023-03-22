@@ -37,7 +37,7 @@ components:
       event_bindings: {click: button_logout_click}
   - type: Label
     properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-      visible: true, text: My SUPPLEMENT PRODUCTS, font_size: 16, font: '', spacing_above: small,
+      visible: true, text: HEALTH  PRODUCTS, font_size: 16, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
       bold: false, underline: false, icon: ''}
     name: label_1
