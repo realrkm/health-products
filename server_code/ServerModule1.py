@@ -30,7 +30,8 @@ def checkduplicateproduct(product):
 @anvil.server.callable
 @anvil.tables.in_transaction
 def updateProducts(productrow, product, distributorprice,retailprice):
-  productrow.update(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
+  productrow.update(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), 
+                    DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
 @anvil.server.callable
 def selectpurchasedproducts():
