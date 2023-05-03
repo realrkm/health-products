@@ -14,7 +14,12 @@ def fetchProducts():
 @anvil.server.callable
 @anvil.tables.in_transaction
 def addProducts(product, distributorprice,retailprice):
-  app_tables.tbl_productdetails.add_row(Product=product, DistributorPrice=distributorprice, RetailPrice=retailprice, User=anvil.users.get_user(), DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
+  app_tables.tbl_productdetails.add_row(
+      Product=product, 
+      DistributorPrice=distributorprice, 
+      RetailPrice=retailprice,
+      User=anvil.users.get_user(),
+      DateCreated=(datetime.now(anvil.tz.tzlocal()) + timedelta(hours = 3)).strftime("%d-%m-%Y %H:%M:%S") + ' EAT')
   
 @anvil.server.callable
 def checkduplicateproduct(product):
