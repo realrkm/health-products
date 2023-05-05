@@ -36,6 +36,7 @@ def updateProducts(productrow, product, distributorprice,retailprice):
 @anvil.server.callable
 def selectpurchasedproducts():
   return app_tables.tbl_productdetails.search(tables.order_by("Product", ascending=True),User=anvil.users.get_user())
+  
 
 @anvil.server.callable
 @anvil.tables.in_transaction
