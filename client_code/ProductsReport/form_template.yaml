@@ -1,66 +1,56 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
-  name: card_1
-  layout_properties: {grid_position: 'KUNZDO,GARDLE'}
-  components:
-  - type: Label
-    properties: {role: subheading, align: center, tooltip: '', border: '', foreground: 'theme:White',
-      visible: true, text: PRODUCTS REPORT SUMMARY, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-      bold: false, underline: false, icon: ''}
-    name: label_title
-    layout_properties:
+- components:
+  - layout_properties:
       col_widths: {}
       grid_position: WLUIKG,OGKXQC
-  - type: Label
-    properties: {role: text, align: center, tooltip: '', border: solid, foreground: 'theme:Black',
-      visible: true, text: 'NB: Total Margin = Total Selling Price - (Distributor
-        Price x Total Quantity Sold)', font_size: 16, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: 'theme:Secondary
-        500', bold: false, underline: false, icon: ''}
-    name: label_meanings
-    layout_properties:
+    name: label_title
+    properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: null, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: PRODUCTS REPORT SUMMARY, tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: LXWDEV,YAIQYK
-  - type: DataGrid
+    name: label_meanings
+    properties: {align: center, background: 'theme:Secondary 500', bold: false, border: solid, font: '', font_size: 16, foreground: 'theme:Black', icon: '', icon_align: left, italic: false, role: text, spacing_above: small, spacing_below: small, text: 'NB: Total Margin = Total Selling Price - (Distributor Price x Total Quantity Sold)', tooltip: '', underline: false, visible: true}
+    type: Label
+  - components:
+    - layout_properties: {}
+      name: repeating_panel_1
+      properties: {item_template: ProductsReport.RowTemplate5, spacing_above: none, spacing_below: none}
+      type: RepeatingPanel
+    layout_properties: {grid_position: 'IRQLSB,GIYFOF'}
+    name: data_grid_1
     properties:
-      role: null
-      columns:
-      - {id: HZPQPE, title: Product, data_key: Product, expand: true}
-      - {id: MPPONZ, title: Stock Balance, data_key: StockBalance, expand: true}
-      - {id: HPHYSW, title: Total Units Sold, data_key: TotalUnitsSold, expand: true}
-      - {id: EUIZIU, title: Total Sales, data_key: TotalSales, expand: true}
-      - {id: DUXRZD, title: Total Margin, data_key: TotalMargin, expand: true}
       auto_header: true
-      tooltip: ''
+      background: theme:Black
       border: solid
+      columns:
+      - {data_key: Product, expand: true, id: HZPQPE, title: Product}
+      - {data_key: StockBalance, expand: true, id: MPPONZ, title: Stock Balance}
+      - {data_key: TotalUnitsSold, expand: true, id: HPHYSW, title: Total Units Sold}
+      - {data_key: TotalSales, expand: true, id: EUIZIU, title: Total Sales}
+      - {data_key: TotalMargin, expand: true, id: DUXRZD, title: Total Margin}
       foreground: theme:White
+      role: null
       rows_per_page: 100
-      visible: true
-      wrap_on: never
       show_page_controls: true
       spacing_above: small
       spacing_below: small
-      background: theme:Black
-    name: data_grid_1
-    layout_properties: {grid_position: 'IRQLSB,GIYFOF'}
-    components:
-    - type: RepeatingPanel
-      properties: {spacing_above: none, spacing_below: none, item_template: ProductsReport.RowTemplate5}
-      name: repeating_panel_1
-      layout_properties: {}
-  - type: Button
-    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: CLOSE, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: button_close
+      tooltip: ''
+      visible: true
+      wrap_on: never
+    type: DataGrid
+  - event_bindings: {click: button_close_click}
     layout_properties:
       col_widths: {}
       grid_position: TBLBQV,VJTKWP
-    event_bindings: {click: button_close_click}
+    name: button_close
+    properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: CLOSE, tooltip: '', underline: false, visible: true}
+    type: Button
+  layout_properties: {grid_position: 'KUNZDO,GARDLE'}
+  name: card_1
+  properties: {col_widths: '{}', role: card}
+  type: ColumnPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

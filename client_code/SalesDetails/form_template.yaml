@@ -1,209 +1,161 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
-  name: card_1
-  layout_properties:
-    col_widths: {}
-    grid_position: WQBMRQ,NIJZVK
-  components:
-  - type: Label
-    properties: {role: subheading, align: center, tooltip: '', border: '', foreground: 'theme:White',
-      visible: true, text: SALES, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-      bold: false, underline: false, icon: ''}
+- components:
+  - layout_properties: {grid_position: 'IMTJXA,YJGQHV'}
     name: label_title
-    layout_properties: {grid_position: 'IMTJXA,YJGQHV'}
-  - type: ColumnPanel
-    properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-      spacing_below: small, background: 'theme:Gray 300'}
-    name: column_panel_1
-    layout_properties: {grid_position: 'AQWAML,OENLBJ'}
-    components:
-    - type: Spacer
-      properties: {height: 16}
-      name: spacer_1_copy_2
-      layout_properties:
+    properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: null, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: SALES, tooltip: '', underline: false, visible: true}
+    type: Label
+  - components:
+    - layout_properties:
         col_widths: {}
         grid_position: ZHFJEA,MZFSUE
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Sales Date *, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-        bold: false, underline: false, icon: ''}
+      name: spacer_1_copy_2
+      properties: {height: 16}
+      type: Spacer
+    - layout_properties: {grid_position: 'LLSQLT,WBSVFG'}
       name: label_sales_date
-      layout_properties: {grid_position: 'LLSQLT,WBSVFG'}
-    - type: DatePicker
-      properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
-        placeholder: Select Sale Date, border: '', enabled: true, foreground: 'theme:Black',
-        visible: true, font_size: 16, font: '', spacing_above: small, spacing_below: small,
-        italic: false, date: '', min_date: '', background: 'theme:White', bold: false,
-        underline: false, format: '%d-%m-%y'}
+      properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Sales Date *, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {column: VUNPBK, grid_position: 'LLSQLT,RDXPUM'}
       name: date_picker_sales
-      layout_properties: {column: VUNPBK, grid_position: 'LLSQLT,RDXPUM'}
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Product *, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-        bold: false, underline: false, icon: ''}
-      name: label_product
-      layout_properties:
+      properties: {align: center, background: 'theme:White', bold: false, border: '', date: '', enabled: true, font: '', font_size: 16, foreground: 'theme:Black', format: '%d-%m-%y', italic: false, max_date: '', min_date: '', pick_time: false, placeholder: Select Sale Date, role: null, spacing_above: small, spacing_below: small, tooltip: '', underline: false, visible: true}
+      type: DatePicker
+    - layout_properties:
         col_widths: {}
         grid_position: QUDXDW,TPRGCD
-    - type: DropDown
+      name: label_product
+      properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Product *, tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: drop_down_product_change}
+      layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
+      name: drop_down_product
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: Select Product To Be Sold
-        border: ''
-        enabled: true
-        foreground: theme:Black
-        items: []
-        visible: true
-        font_size: 16
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: theme:White
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: 16
+        foreground: theme:Black
         include_placeholder: true
-      name: drop_down_product
-      layout_properties: {column: EEUCME, grid_position: 'QUDXDW,YQNOSD'}
-      event_bindings: {change: drop_down_product_change}
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Quantity Sold *, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-        bold: false, underline: false, icon: ''}
-      name: label_quantity
-      layout_properties:
+        italic: false
+        items: []
+        placeholder: Select Product To Be Sold
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties:
         col_widths: {}
         grid_position: XUUQIB,VUFMDF
-    - type: TextBox
-      properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Quantity Sold,
-        border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
-        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
-        italic: false, background: 'theme:White', bold: false, underline: false}
-      name: text_box_quantity_sold
+      name: label_quantity
+      properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Quantity Sold *, tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: text_box_quantity_sold_change}
       layout_properties: {column: RAVTZH, grid_position: 'XUUQIB,NNSODT'}
-      event_bindings: {change: text_box_quantity_sold_change}
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Amount Paid *, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-        bold: false, underline: false, icon: ''}
-      name: label_total
-      layout_properties:
+      name: text_box_quantity_sold
+      properties: {align: center, background: 'theme:White', bold: false, border: solid, enabled: true, font: '', font_size: 16, foreground: 'theme:Black', hide_text: false, italic: false, placeholder: Enter Quantity Sold, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
         grid_position: KFISEE,YEVOHN
-    - type: TextBox
-      properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Total Amount Paid,
-        border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
-        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
-        italic: false, background: 'theme:White', bold: false, underline: false}
-      name: text_box_amount_paid
+      name: label_total
+      properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Amount Paid *, tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: text_box_amount_paid_change}
       layout_properties: {column: EAMDCP, grid_position: 'KFISEE,SGFSTJ'}
-      event_bindings: {change: text_box_amount_paid_change}
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Customer, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-        bold: false, underline: false, icon: ''}
-      name: label_customer
-      layout_properties:
+      name: text_box_amount_paid
+      properties: {align: center, background: 'theme:White', bold: false, border: solid, enabled: true, font: '', font_size: 16, foreground: 'theme:Black', hide_text: false, italic: false, placeholder: Enter Total Amount Paid, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
         grid_position: NYBEWG,WIWQIP
-    - type: TextBox
-      properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Customer's Name (Debtor-If Any),
-        border: solid, enabled: true, foreground: 'theme:Black', visible: true, text: '',
-        font_size: 16, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: 'theme:White', bold: false, underline: false}
-      name: text_box_customer
-      layout_properties:
+      name: label_customer
+      properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Customer, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
         grid_position: NYBEWG,JSUMMK
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: Balance, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-        bold: false, underline: false, icon: ''}
-      name: label_balance
-      layout_properties:
+      name: text_box_customer
+      properties: {align: center, background: 'theme:White', bold: false, border: solid, enabled: true, font: '', font_size: 16, foreground: 'theme:Black', hide_text: false, italic: false, placeholder: Enter Customer's Name (Debtor-If Any), role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
         grid_position: RTUQMG,FALWRB
-    - type: TextBox
-      properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: '',
-        border: solid, enabled: false, foreground: 'theme:Black', visible: true, text: '',
-        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
-        italic: false, background: 'theme:White', bold: false, underline: false}
-      name: text_box_balance
-      layout_properties:
+      name: label_balance
+      properties: {align: center, background: 'theme:Black', bold: false, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Balance, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
         grid_position: RTUQMG,PZEFCK
-    - type: Button
-      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Save And New, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:plus'}
-      name: button_save
+      name: text_box_balance
+      properties: {align: center, background: 'theme:White', bold: false, border: solid, enabled: false, font: '', font_size: 16, foreground: 'theme:Black', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - event_bindings: {click: button_save_click}
       layout_properties: {column: ENYQBO, grid_position: 'UEAXYG,WIWVTZ'}
-      event_bindings: {click: button_save_click}
-    - type: Spacer
-      properties: {height: 16}
-      name: spacer_1_copy
-      layout_properties:
+      name: button_save
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:plus', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: Save And New, tooltip: '', underline: false, visible: true}
+      type: Button
+    - layout_properties:
         col_widths: {}
         grid_position: KMFAEX,MYFHNS
-  - type: Label
-    properties: {role: null, align: center, tooltip: '', border: solid, foreground: 'theme:White',
-      visible: true, text: VIEW SOLD ITEMS, font_size: 16, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: 'theme:Black',
-      bold: false, underline: false, icon: ''}
+      name: spacer_1_copy
+      properties: {height: 16}
+      type: Spacer
+    layout_properties: {grid_position: 'AQWAML,OENLBJ'}
+    name: column_panel_1
+    properties: {background: 'theme:Gray 300', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  - layout_properties: {grid_position: 'QZZITZ,WWEQMB'}
     name: label_1
-    layout_properties: {grid_position: 'QZZITZ,WWEQMB'}
-  - type: DataGrid
+    properties: {align: center, background: 'theme:Black', bold: false, border: solid, font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: VIEW SOLD ITEMS, tooltip: '', underline: false, visible: true}
+    type: Label
+  - components:
+    - layout_properties: {}
+      name: repeating_panel_1
+      properties: {item_template: SalesDetails.RowTemplate3, spacing_above: none, spacing_below: none}
+      type: RepeatingPanel
+    layout_properties: {grid_position: 'LITHLW,VTLDYD'}
+    name: data_grid_1
     properties:
-      role: null
-      columns:
-      - {id: BIQTPZ, title: Date, data_key: Date, expand: true}
-      - {id: VBCRVI, title: Product, data_key: Product, expand: true}
-      - {id: OFSLSY, title: Quantity, data_key: Quantity, expand: true}
-      - {id: YPBITC, title: Amount Paid, data_key: AmountPaid, width: '', expand: true}
-      - {id: KXITFD, title: Customer, data_key: Customer, expand: true}
-      - {id: KNIOLU, title: Bal, data_key: Balance, expand: true}
-      - {id: CVZWAF, title: '', data_key: '', width: '62'}
       auto_header: true
-      tooltip: ''
+      background: theme:Black
       border: solid
+      columns:
+      - {data_key: Date, expand: true, id: BIQTPZ, title: Date}
+      - {data_key: Product, expand: true, id: VBCRVI, title: Product}
+      - {data_key: Quantity, expand: true, id: OFSLSY, title: Quantity}
+      - {data_key: AmountPaid, expand: true, id: YPBITC, title: Amount Paid, width: ''}
+      - {data_key: Customer, expand: true, id: KXITFD, title: Customer}
+      - {data_key: Balance, expand: true, id: KNIOLU, title: Bal}
+      - {data_key: '', id: CVZWAF, title: '', width: '62'}
       foreground: theme:White
+      role: null
       rows_per_page: 100
-      visible: true
-      wrap_on: never
       show_page_controls: true
       spacing_above: small
       spacing_below: small
-      background: theme:Black
-    name: data_grid_1
-    layout_properties: {grid_position: 'LITHLW,VTLDYD'}
-    components:
-    - type: RepeatingPanel
-      properties: {spacing_above: none, spacing_below: none, item_template: SalesDetails.RowTemplate3}
-      name: repeating_panel_1
-      layout_properties: {}
-  - type: Button
-    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: Close, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:times'}
-    name: button_close
+      tooltip: ''
+      visible: true
+      wrap_on: never
+    type: DataGrid
+  - event_bindings: {click: button_close_click}
     layout_properties:
       col_widths: {}
       grid_position: AXBXVE,LMYLPU
-    event_bindings: {click: button_close_click}
+    name: button_close
+    properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:times', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: Close, tooltip: '', underline: false, visible: true}
+    type: Button
+  layout_properties:
+    col_widths: {}
+    grid_position: WQBMRQ,NIJZVK
+  name: card_1
+  properties: {col_widths: '{}', role: card}
+  type: ColumnPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

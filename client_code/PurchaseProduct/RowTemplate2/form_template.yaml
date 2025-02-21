@@ -1,98 +1,81 @@
-container:
-  type: DataRowPanel
-  data_bindings: []
 components:
-- type: Button
-  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:pencil'}
-  name: btnEdit
+- event_bindings: {click: btnEdit_click}
   layout_properties: {column: QMAJFX}
-  event_bindings: {click: btnEdit_click}
-- type: DataRowPanel
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: 'theme:Black',
-    auto_display_data: true, visible: false, item: null, font_size: null, font: '',
-    spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
-    bold: false, underline: false}
-  name: data_row_panel_saveDetails
-  layout_properties: {column: null}
-  components:
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
-      min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
-    name: date_picker_1
+  name: btnEdit
+  properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:pencil', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Button
+- components:
+  - data_bindings: []
     layout_properties: {column: TPJWAH}
-    data_bindings: []
-  - type: DropDown
+    name: date_picker_1
+    properties: {align: left, background: '', bold: false, border: '', date: '', enabled: true, font: '', font_size: null, foreground: '', format: '%d-%m-%Y', italic: false, max_date: '', min_date: '', pick_time: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', underline: false, visible: true}
+    type: DatePicker
+  - data_bindings:
+    - {code: 'self.item[''Product'']', property: selected_value, writeback: false}
+    event_bindings: {change: drop_down_product_change}
+    layout_properties: {column: UWAPXU}
+    name: drop_down_product
     properties:
-      role: null
       align: full
-      tooltip: ''
-      placeholder: ''
-      border: ''
-      enabled: true
-      foreground: ''
-      items: ['']
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: small
-      spacing_below: small
-      italic: false
       background: ''
       bold: false
-      underline: false
+      border: ''
+      enabled: true
+      font: ''
+      font_size: null
+      foreground: ''
       include_placeholder: false
-    name: drop_down_product
-    layout_properties: {column: UWAPXU}
-    data_bindings:
-    - {property: selected_value, code: 'self.item[''Product'']', writeback: false}
-    event_bindings: {change: drop_down_product_change}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_quantity
-    layout_properties: {column: DIWVJI}
-    data_bindings: []
+      italic: false
+      items: ['']
+      placeholder: ''
+      role: null
+      spacing_above: small
+      spacing_below: small
+      tooltip: ''
+      underline: false
+      visible: true
+    type: DropDown
+  - data_bindings: []
     event_bindings: {change: text_box_quantity_change}
-  - type: Button
-    properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:save'}
-    name: btnSave
+    layout_properties: {column: DIWVJI}
+    name: text_box_quantity
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+    type: TextBox
+  - event_bindings: {click: btnSave_click}
     layout_properties: {column: QMAJFX}
-    event_bindings: {click: btnSave_click}
-  - type: Label
-    properties: {}
-    name: lblTotal2
+    name: btnSave
+    properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:save', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Button
+  - data_bindings: []
     layout_properties: {column: TXQDZT}
-    data_bindings: []
-- type: Label
-  properties: {}
-  name: lblDate
+    name: lblTotal2
+    properties: {}
+    type: Label
+  layout_properties: {column: null}
+  name: data_row_panel_saveDetails
+  properties: {align: left, auto_display_data: true, background: 'theme:White', bold: false, border: '', font: '', font_size: null, foreground: 'theme:Black', italic: false, item: null, role: null, spacing_above: none, spacing_below: none, tooltip: '', underline: false, visible: false}
+  type: DataRowPanel
+- data_bindings: []
   layout_properties: {column: TPJWAH}
-  data_bindings: []
-- type: Label
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-    italic: false, background: '', bold: false, underline: false, icon: ''}
-  name: lblProduct
+  name: lblDate
+  properties: {}
+  type: Label
+- data_bindings: []
   layout_properties: {column: UWAPXU}
-  data_bindings: []
-- type: Label
-  properties: {}
-  name: lblQuantity
+  name: lblProduct
+  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Label
+- data_bindings: []
   layout_properties: {column: DIWVJI}
-  data_bindings: []
-- type: Label
+  name: lblQuantity
   properties: {}
-  name: lblTotal
+  type: Label
+- data_bindings: []
   layout_properties: {column: TXQDZT}
+  name: lblTotal
+  properties: {}
+  type: Label
+container:
   data_bindings: []
+  type: DataRowPanel
 is_package: true

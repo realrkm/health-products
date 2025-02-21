@@ -1,149 +1,157 @@
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {auto_create_missing_columns: true}
-- source: /runtime/services/anvil/users.yml
-  client_config: {allow_signup: true, enable_automatically: true, use_email: true,
-    confirm_email: false, require_secure_passwords: true}
-  server_config: {user_table: users}
-startup: {type: form, module: Main}
-package_name: Health_Products
 allow_embedding: false
-name: Health Products
-runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox,
-  server_spec: null}
-metadata: {}
-startup_form: null
-native_deps: {head_html: "<script>\n  function replaceBanner(){\n    var els = [].slice.apply(document.getElementsByClassName(\"\
-    anvil-show-banner\"));\n    for (var i = 0; i < els.length; i++) {\n      els[i].className\
-    \ = els[i].className.replace(/ *\\banvil-show-banner\\b/g, \" \");\n    }\n  }\n\
-    </script>"}
 db_schema:
-  users:
-    title: Users
-    client: none
-    server: full
-    columns:
-    - name: email
-      admin_ui: {width: 200}
-      type: string
-    - name: enabled
-      admin_ui: {width: 200}
-      type: bool
-    - name: last_login
-      admin_ui: {width: 200}
-      type: datetime
-    - name: password_hash
-      admin_ui: {width: 200}
-      type: string
-    - name: n_password_failures
-      admin_ui: {width: 200}
-      type: number
-    - name: confirmed_email
-      admin_ui: {width: 200}
-      type: bool
-    - name: signed_up
-      admin_ui: {width: 200}
-      type: datetime
   tbl_productdetails:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: Product
+      type: string
+    - admin_ui: {width: 200}
+      name: DistributorPrice
+      type: number
+    - admin_ui: {width: 200}
+      name: RetailPrice
+      type: number
+    - admin_ui: {width: 200}
+      name: User
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: DateCreated
+      type: string
+    server: full
     title: ProductDetails
-    client: none
-    server: full
-    columns:
-    - name: Product
-      admin_ui: {width: 200}
-      type: string
-    - name: DistributorPrice
-      admin_ui: {width: 200}
-      type: number
-    - name: RetailPrice
-      admin_ui: {width: 200}
-      type: number
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: DateCreated
-      admin_ui: {width: 200}
-      type: string
   tbl_productpurchase:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: Date
+      type: date
+    - admin_ui: {width: 200}
+      name: Product
+      target: tbl_productdetails
+      type: link_single
+    - admin_ui: {width: 200}
+      name: Quantity
+      type: number
+    - admin_ui: {width: 200}
+      name: Total
+      type: number
+    - admin_ui: {width: 200}
+      name: User
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: DateCreated
+      type: string
+    server: full
     title: ProductPurchase
-    client: none
-    server: full
-    columns:
-    - name: Date
-      admin_ui: {width: 200}
-      type: date
-    - name: Product
-      admin_ui: {width: 200}
-      type: link_single
-      target: tbl_productdetails
-    - name: Quantity
-      admin_ui: {width: 200}
-      type: number
-    - name: Total
-      admin_ui: {width: 200}
-      type: number
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: DateCreated
-      admin_ui: {width: 200}
-      type: string
-  tbl_sales:
-    title: Sales
-    client: none
-    server: full
-    columns:
-    - name: Date
-      admin_ui: {width: 200}
-      type: date
-    - name: Product
-      admin_ui: {width: 200}
-      type: link_single
-      target: tbl_productdetails
-    - name: Quantity
-      admin_ui: {width: 200}
-      type: number
-    - name: AmountPaid
-      admin_ui: {width: 200}
-      type: number
-    - name: Customer
-      admin_ui: {width: 200}
-      type: string
-    - name: Balance
-      admin_ui: {width: 200}
-      type: number
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: DateCreated
-      admin_ui: {width: 200}
-      type: string
   tbl_productreport:
-    title: ProductReport
     client: none
-    server: full
     columns:
-    - name: Product
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: Product
       type: string
-    - name: StockBalance
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: StockBalance
       type: number
-    - name: TotalUnitsSold
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: TotalUnitsSold
       type: number
-    - name: TotalSales
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: TotalSales
       type: number
-    - name: TotalMargin
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: TotalMargin
       type: number
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
+    - admin_ui: {width: 200}
+      name: User
       target: users
+      type: link_single
+    server: full
+    title: ProductReport
+  tbl_sales:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: Date
+      type: date
+    - admin_ui: {width: 200}
+      name: Product
+      target: tbl_productdetails
+      type: link_single
+    - admin_ui: {width: 200}
+      name: Quantity
+      type: number
+    - admin_ui: {width: 200}
+      name: AmountPaid
+      type: number
+    - admin_ui: {width: 200}
+      name: Customer
+      type: string
+    - admin_ui: {width: 200}
+      name: Balance
+      type: number
+    - admin_ui: {width: 200}
+      name: User
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: DateCreated
+      type: string
+    server: full
+    title: Sales
+  users:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: email
+      type: string
+    - admin_ui: {width: 200}
+      name: enabled
+      type: bool
+    - admin_ui: {width: 200}
+      name: last_login
+      type: datetime
+    - admin_ui: {width: 200}
+      name: password_hash
+      type: string
+    - admin_ui: {width: 200}
+      name: n_password_failures
+      type: number
+    - admin_ui: {width: 200}
+      name: confirmed_email
+      type: bool
+    - admin_ui: {width: 200}
+      name: signed_up
+      type: datetime
+    server: full
+    title: Users
+metadata: {}
+name: Health Products
+native_deps:
+  head_html: |-
+    <script>
+      function replaceBanner(){
+        var els = [].slice.apply(document.getElementsByClassName("anvil-show-banner"));
+        for (var i = 0; i < els.length; i++) {
+          els[i].className = els[i].className.replace(/ *\banvil-show-banner\b/g, " ");
+        }
+      }
+    </script>
+package_name: Health_Products
 renamed: true
+runtime_options:
+  client_version: '3'
+  server_spec: {base: python310-standard}
+  server_version: python3-sandbox
+  version: 2
+services:
+- client_config: {}
+  server_config: {auto_create_missing_columns: true}
+  source: /runtime/services/tables.yml
+- client_config: {allow_signup: true, confirm_email: false, enable_automatically: true, require_secure_passwords: true, use_email: true}
+  server_config: {user_table: users}
+  source: /runtime/services/anvil/users.yml
+startup: {module: Main, type: form}
+startup_form: null

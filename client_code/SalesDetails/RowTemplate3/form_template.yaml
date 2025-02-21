@@ -1,78 +1,63 @@
-container: {type: DataRowPanel}
 components:
-- type: Button
-  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:pencil'}
-  name: button_edit
+- event_bindings: {click: button_edit_click}
   layout_properties: {column: CVZWAF}
-  event_bindings: {click: button_edit_click}
-- type: Label
-  properties: {}
-  name: lblProduct
+  name: button_edit
+  properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:pencil', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+  type: Button
+- data_bindings:
+  - {code: 'self.item[''Product''][''Product'']', property: text}
   layout_properties: {column: VBCRVI}
-  data_bindings:
-  - {property: text, code: 'self.item[''Product''][''Product'']'}
-- type: DataRowPanel
-  properties: {role: null, align: left, tooltip: '', border: solid, foreground: 'theme:Black',
-    auto_display_data: true, visible: false, item: null, font_size: null, font: '',
-    spacing_above: none, spacing_below: none, italic: false, background: 'theme:White',
-    bold: false, underline: false}
-  name: data_row_panel_1
-  layout_properties: {column: null}
-  components:
-  - type: DatePicker
-    properties: {}
-    name: date_picker_1
+  name: lblProduct
+  properties: {}
+  type: Label
+- components:
+  - data_bindings:
+    - {code: 'self.item[''Date'']', property: date, writeback: false}
     layout_properties: {column: BIQTPZ}
-    data_bindings:
-    - {property: date, code: 'self.item[''Date'']', writeback: false}
-  - type: DropDown
+    name: date_picker_1
     properties: {}
-    name: drop_down_product
-    layout_properties: {column: VBCRVI}
-    data_bindings:
-    - {property: selected_value, code: 'self.item[''Product'']', writeback: false}
+    type: DatePicker
+  - data_bindings:
+    - {code: 'self.item[''Product'']', property: selected_value, writeback: false}
     event_bindings: {change: drop_down_product_change}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_quantity
-    layout_properties: {column: OFSLSY}
-    data_bindings:
-    - {property: text, code: 'self.item[''Quantity'']', writeback: false}
+    layout_properties: {column: VBCRVI}
+    name: drop_down_product
+    properties: {}
+    type: DropDown
+  - data_bindings:
+    - {code: 'self.item[''Quantity'']', property: text, writeback: false}
     event_bindings: {change: text_box_quantity_change}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_amount_paid
-    layout_properties: {column: YPBITC}
-    data_bindings:
-    - {property: text, code: 'self.item[''AmountPaid'']', writeback: false}
+    layout_properties: {column: OFSLSY}
+    name: text_box_quantity
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+    type: TextBox
+  - data_bindings:
+    - {code: 'self.item[''AmountPaid'']', property: text, writeback: false}
     event_bindings: {change: text_box_amount_paid_change}
-  - type: TextBox
-    properties: {}
-    name: text_box_customer
+    layout_properties: {column: YPBITC}
+    name: text_box_amount_paid
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+    type: TextBox
+  - data_bindings:
+    - {code: 'self.item[''Customer'']', property: text, writeback: false}
     layout_properties: {column: KXITFD}
-    data_bindings:
-    - {property: text, code: 'self.item[''Customer'']', writeback: false}
-  - type: Label
+    name: text_box_customer
     properties: {}
-    name: lblBalance
+    type: TextBox
+  - data_bindings:
+    - {code: 'self.item[''Balance'']', property: text}
     layout_properties: {column: KNIOLU}
-    data_bindings:
-    - {property: text, code: 'self.item[''Balance'']'}
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:save'}
-    name: button_save
+    name: lblBalance
+    properties: {}
+    type: Label
+  - event_bindings: {click: button_save_click}
     layout_properties: {column: CVZWAF}
-    event_bindings: {click: button_save_click}
+    name: button_save
+    properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:save', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Button
+  layout_properties: {column: null}
+  name: data_row_panel_1
+  properties: {align: left, auto_display_data: true, background: 'theme:White', bold: false, border: solid, font: '', font_size: null, foreground: 'theme:Black', italic: false, item: null, role: null, spacing_above: none, spacing_below: none, tooltip: '', underline: false, visible: false}
+  type: DataRowPanel
+container: {type: DataRowPanel}
 is_package: true
